@@ -1,0 +1,161 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Plus, Minus, Wrench, Settings, ClipboardPlus, Lightbulb } from "lucide-react";
+import { Reveal } from "./Reveal";
+
+const servicesData = [
+  {
+    id: "instalasi-baru",
+    icon: ClipboardPlus,
+    title: "Pemasangan Instalasi Listrik Baru",
+    description:
+      "Perencanaan dan pemasangan jaringan listrik terstandar untuk bangunan rumah tangga, perkantoran, maupun area industri dengan perhitungan beban yang presisi.",
+    specs: "Panel & Distribusi · Rumah & Industri · Standar SNI",
+  },
+  {
+    id: "pasang-tambah-daya",
+    icon: Lightbulb,
+    title: "Pengurusan Pasang Baru & Tambah Daya Listrik",
+    description:
+      "Pendampingan menyeluruh mulai dari pengajuan administrasi hingga penyesuaian panel dan proteksi untuk kebutuhan peningkatan kapasitas daya listrik.",
+    specs: "Kapasitas Daya · LVMDP & SDP · Transmisi",
+  },
+  {
+    id: "perbaikan-instalasi",
+    icon: Settings,
+    title: "Perbaikan Instalasi Listrik",
+    description:
+      "Penelusuran gangguan arus, korsleting, dan ketidakseimbangan fasa oleh teknisi berpengalaman untuk mengembalikan keandalan operasional Anda.",
+    specs: "Troubleshooting · Proteksi Arus · Respons Cepat",
+  },
+  {
+    id: "inspeksi-perawatan",
+    icon: Wrench,
+    title: "Inspeksi & Perawatan Instalasi Listrik",
+    description:
+      "Audit berkala panel ATS, pompa, dan sistem grounding penangkal petir guna mencegah kerusakan dini serta menjaga keselamatan aset.",
+    specs: "Preventive Audit · Panel ATS · Grounding System",
+  },
+];
+
+const Services = () => {
+  const [openId, setOpenId] = useState("instalasi-baru");
+
+  const toggleItem = (id) => {
+    setOpenId((prev) => (prev === id ? null : id));
+  };
+
+  return (
+    <section
+      id="layanan"
+      aria-labelledby="services-heading"
+      className="border-t border-border bg-tertiary/35 py-16 sm:py-20 lg:py-24"
+    >
+      <div className="container">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+          {/* Left Sticky Header */}
+          <Reveal className="lg:sticky lg:top-28 lg:self-start">
+            <h2 id="services-heading" className="h2 text-foreground">
+              Layanan &amp; Kapabilitas Inti
+            </h2>
+            <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Solusi mekanikal dan elektrikal menyeluruh untuk hunian, perkantoran, dan fasilitas industri di Semarang dan Jawa Tengah.
+            </p>
+            <Link
+              href="/contact"
+              className="group mt-6 inline-flex min-h-[44px] items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary transition-colors duration-300 ease-premium hover:text-foreground"
+            >
+              <span>Konsultasi Proyek</span>
+              <ArrowRight
+                size={15}
+                aria-hidden="true"
+                className="transition-transform duration-500 ease-premium group-hover:translate-x-1.5"
+              />
+            </Link>
+          </Reveal>
+
+          {/* Right Interactive Vertical Accordion */}
+          <div className="divide-y divide-border border-y border-border">
+            {servicesData.map(({ id, icon: Icon, title, description, specs }) => {
+              const isOpen = openId === id;
+              const panelId = `service-panel-${id}`;
+              const buttonId = `service-btn-${id}`;
+
+              return (
+                <div key={id} className="py-5 sm:py-6">
+                  <button
+                    id={buttonId}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggleItem(id)}
+                    className="group flex w-full items-center justify-between gap-4 py-1 text-left"
+                  >
+                    <span className="flex items-center gap-3.5 sm:gap-4">
+                      <Icon
+                        size={21}
+                        strokeWidth={1.7}
+                        aria-hidden="true"
+                        className={`shrink-0 transition-colors duration-300 ${
+                          isOpen
+                            ? "text-primary"
+                            : "text-muted-foreground group-hover:text-primary"
+                        }`}
+                      />
+                      <span
+                        className={`text-lg font-semibold leading-snug transition-colors duration-300 ease-premium sm:text-2xl ${
+                          isOpen
+                            ? "text-foreground"
+                            : "text-muted-foreground group-hover:text-foreground"
+                        }`}
+                      >
+                        {title}
+                      </span>
+                    </span>
+
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md border transition-all duration-300 ease-premium ${
+                        isOpen
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border text-muted-foreground group-hover:border-primary group-hover:text-primary"
+                      }`}
+                    >
+                      {isOpen ? <Minus size={15} /> : <Plus size={15} />}
+                    </span>
+                  </button>
+
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    className={`grid transition-all duration-500 ease-premium ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="pl-9 pt-3 sm:pl-10 sm:pr-10">
+                        <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                          {description}
+                        </p>
+                        <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
+                          {specs}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Services;

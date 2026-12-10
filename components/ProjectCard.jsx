@@ -1,0 +1,48 @@
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { LineDraw } from "./Reveal";
+
+const ProjectCard = ({ project }) => {
+  return (
+    <article className="group">
+      <Link
+        href={`/projects/${project.id}`}
+        aria-label={`Lihat detail ${project.name}`}
+        className="block focus-visible:outline-none"
+      >
+        <div className="relative aspect-[16/11] w-full overflow-hidden rounded-xl border border-border bg-muted/45 transition-all duration-500 ease-premium group-hover:border-primary/45 md:group-hover:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-primary">
+          <div className="relative h-full w-full p-5 transition-transform duration-500 ease-premium group-hover:scale-[1.03] sm:p-7">
+            <Image
+              src={project.image}
+              width={720}
+              height={540}
+              sizes="(min-width: 1024px) 42vw, (min-width: 640px) 48vw, 100vw"
+              alt={project.name}
+              className="h-full w-full object-contain"
+            />
+          </div>
+
+          <span className="absolute bottom-3.5 right-3.5 inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors duration-300 group-hover:border-primary group-hover:text-primary">
+            <span>Lihat</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </span>
+        </div>
+
+        <div className="mt-4 space-y-2.5">
+          <LineDraw />
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <h3 className="text-lg font-semibold leading-snug text-foreground transition-colors duration-300 group-hover:text-primary sm:text-xl">
+              {project.name}
+            </h3>
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+              {project.category}
+            </span>
+          </div>
+        </div>
+      </Link>
+    </article>
+  );
+};
+
+export default ProjectCard;

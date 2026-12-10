@@ -1,0 +1,131 @@
+"use client";
+
+import { Building2, MailIcon, HomeIcon, PhoneCall } from "lucide-react";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs";
+import { Reveal } from "./Reveal";
+
+const companyInfo = [
+  { icon: Building2, label: "Nama", text: "Wreck It Project" },
+  {
+    icon: MailIcon,
+    label: "Email",
+    text: "circle@gmail.com",
+    href: "mailto:circle@gmail.com",
+  },
+  {
+    icon: HomeIcon,
+    label: "Alamat",
+    text: "Sendangguwo RT10/01, Kec. Tembalang, Kota Semarang, Jawa Tengah 52304",
+  },
+  {
+    icon: PhoneCall,
+    label: "Telepon",
+    text: "088803905669",
+    href: "tel:088803905669",
+  },
+];
+
+const mission = [
+  "Memiliki sdm yang kompeten, berintegritas, dan tanggung jawab yang tinggi",
+  "Menyediakan produk yang berkualitas serta bergaransi",
+  "Memberikan layanan purna jual yang prima, tepat, dan cepat",
+];
+
+const About = () => {
+  return (
+    <section
+      id="tentang"
+      aria-labelledby="about-heading"
+      className="py-14 sm:py-20 lg:py-24"
+    >
+      <div className="container">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <Reveal>
+            <h2 id="about-heading" className="h2 mb-5 max-w-[16ch]">
+              Kami merupakan penyedia jasa permasalahan elektrik
+            </h2>
+            <p className="max-w-[62ch] text-muted-foreground">
+              Wreck It Project adalah perusahaan yang bergerak di bidang mekanikal dan electrical di bidang lingkungan, transmisi, distribusi dan swasta. Didirikan pada 4 juli 2020 di Semarang dan bekerja sama dengan perusahaan dan instansi terbaik di Indonesia.
+            </p>
+          </Reveal>
+
+          <Reveal delay={100}>
+            <Tabs defaultValue="company" className="min-w-0">
+              <TabsList className="grid h-auto w-full grid-cols-2 rounded-lg border border-border bg-card p-1 sm:max-w-[360px]">
+                <TabsTrigger
+                  value="company"
+                  className="min-h-[40px] rounded-md text-xs font-semibold uppercase tracking-[0.12em] data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                >
+                  Profil
+                </TabsTrigger>
+                <TabsTrigger
+                  value="values"
+                  className="min-h-[40px] rounded-md text-xs font-semibold uppercase tracking-[0.12em] data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                >
+                  Visi &amp; Misi
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="company" className="mt-5">
+                <ul className="divide-y divide-border border-y border-border">
+                  {companyInfo.map(({ icon: Icon, label, text, href }) => (
+                    <li className="flex items-start gap-4 py-4" key={label}>
+                      <Icon
+                        size={19}
+                        className="mt-1 shrink-0 text-primary"
+                        aria-hidden="true"
+                      />
+                      <div className="min-w-0">
+                        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                          {label}
+                        </p>
+                        {href ? (
+                          <a
+                            className="break-words font-medium transition-colors hover:text-primary"
+                            href={href}
+                          >
+                            {text}
+                          </a>
+                        ) : (
+                          <p className="font-medium">{text}</p>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </TabsContent>
+
+              <TabsContent value="values" className="mt-5">
+                <div className="border-b border-border pb-6">
+                  <h3 className="mb-3 text-lg font-semibold">Visi</h3>
+                  <p className="max-w-[48ch] text-muted-foreground">
+                    Menjadi Perusahaan terpercaya dalam bidang pengadaan maupun perawatan sipil &amp; elektrikal
+                  </p>
+                </div>
+                <div className="pt-6">
+                  <h3 className="mb-4 text-lg font-semibold">Misi</h3>
+                  <ul className="space-y-3">
+                    {mission.map((item) => (
+                      <li
+                        className="flex gap-3 text-muted-foreground"
+                        key={item}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </TabsContent>
+            </Tabs>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;

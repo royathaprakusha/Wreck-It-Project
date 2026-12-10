@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 198 31% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 198 31% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 198 31% 13%;
+    --primary: 175 72% 28%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 198 34% 12%;
+    --secondary-foreground: 40 24% 97%;
+    --tertiary: 173 30% 94%;
+    --muted: 170 15% 93%;
+    --muted-foreground: 196 17% 36%;
+    --accent: 173 25% 91%;
+    --accent-foreground: 198 31% 13%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 174 15% 86%;
+    --input: 174 15% 86%;
+    --ring: 175 72% 28%;
+    --radius: 1rem;
+    --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark {
+    --background: 200 28% 4.5%;
+    --foreground: 40 20% 94%;
+    --card: 200 24% 7.5%;
+    --card-foreground: 40 20% 94%;
+    --popover: 200 24% 7.5%;
+    --popover-foreground: 40 20% 94%;
+    --primary: 174 62% 46%;
+    --primary-foreground: 200 34% 6%;
+    --secondary: 200 30% 3.5%;
+    --secondary-foreground: 40 20% 94%;
+    --tertiary: 200 22% 9%;
+    --muted: 200 18% 12%;
+    --muted-foreground: 196 14% 68%;
+    --accent: 200 20% 12%;
+    --accent-foreground: 40 20% 94%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 200 16% 16%;
+    --input: 200 16% 16%;
+    --ring: 174 62% 46%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-width: 320px;
+    max-width: 100%;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [role="tab"]:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: hsl(var(--primary-foreground));
+    background: hsl(var(--primary));
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 2.5rem;
+  }
+}
+
+.h1 {
+  font-size: clamp(1.85rem, 5vw, 4.75rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.h2 {
+  font-size: clamp(1.55rem, 3.3vw, 3.1rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.h3 {
+  font-size: clamp(1.25rem, 2vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  @apply text-sm sm:text-lg text-muted-foreground leading-relaxed;
+}
+
+.section-title {
+  @apply text-2xl sm:text-4xl xl:text-5xl font-semibold tracking-tight;
+}
+
+/* Wave Transition (seamless, no top border line) */
+.wave-container {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 10vh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .wave-container {
+    height: 16vh;
+  }
+}
+
+.wave-curve {
+  width: 120%;
+  height: 200%;
+  background: hsl(var(--background));
+  border-radius: 50% 50% 0 0;
+  transform: translate(-10%, 22%);
+}
+
+/* Swiper pagination bullets */
+.swiper-pagination-bullet {
+  background: hsl(var(--muted-foreground));
+  opacity: 0.35;
+  transition: opacity 300ms ease, background-color 300ms ease, transform 300ms ease;
+}
+
+.swiper-pagination-bullet-active {
+  background: hsl(var(--primary)) !important;
+  opacity: 1 !important;
+  transform: scale(1.15);
+}
+
+/* Scroll Reveal */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1px horizontal line draw on scroll */
+.line-draw-hidden {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.line-draw-visible {
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+
+  .line-draw-hidden {
+    transform: scaleX(1);
+  }
+}
