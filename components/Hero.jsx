@@ -1,66 +1,87 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "./ui/button";
+import { siteConfig, buildWhatsAppUrl } from "../lib/seo";
 
 const Hero = () => {
+  const waHref = buildWhatsAppUrl(
+    "Halo Wreck It Project, saya ingin berkonsultasi mengenai instalasi atau perbaikan listrik."
+  );
+
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[76svh] items-center overflow-hidden bg-[#0f1a17] pb-20 pt-14 text-white sm:min-h-[80svh] sm:pb-28 sm:pt-20"
+      className="relative flex min-h-[70svh] items-center overflow-hidden bg-[#0c1614] pb-20 pt-14 text-white sm:min-h-[78svh] sm:pb-28 sm:pt-20"
     >
       {/* Full-bleed background photography */}
       <Image
         src="/hero/hero.jpg"
-        alt="Tim teknisi instalasi listrik Wreck It Project"
+        alt="Tim teknisi instalasi listrik Wreck It Project di lokasi proyek"
         fill
         priority
+        loading="eager"
+        fetchPriority="high"
         sizes="100vw"
         className="object-cover object-center"
       />
 
-      {/* High-contrast dark gradient scrim */}
+      {/* High-contrast dark gradient scrim for WCAG AA legibility over photo */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#0f1a17]/80 via-[#0f1a17]/68 to-[#0f1a17]/88"
+        className="absolute inset-0 bg-gradient-to-b from-[#0c1614]/88 via-[#0c1614]/76 to-[#0c1614]/92"
       />
 
       <div className="container relative z-10">
         <div className="mx-auto max-w-[760px] text-center">
           <h1 id="hero-heading" className="h1 text-white">
-            Kami siap menyelesaikan permasalahan anda
+            Jasa Instalasi &amp; Perbaikan Listrik di Semarang
           </h1>
 
-          <p className="mx-auto mt-5 max-w-[52ch] text-base leading-relaxed text-white/80 sm:text-lg">
-            Pilih teknisi yang tepat untuk menyelesaikan permasalahan elektrikal anda — rumah tangga, pabrik, perkantoran, dan sistem distribusi.
+          <p className="mx-auto mt-5 max-w-[56ch] text-base leading-relaxed text-white/90 sm:text-lg">
+            Wreck It Project menangani instalasi baru, tambah daya, perbaikan gangguan arus, hingga perakitan panel ATS dan LVMDP untuk rumah, perkantoran, serta pabrik sejak 2020.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <Button
               asChild
-              className="min-h-[46px] rounded-lg bg-primary px-6 text-primary-foreground hover:bg-primary/90"
+              className="min-h-[48px] rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]"
             >
-              <Link href="#layanan" className="gap-2">
-                <span>Jelajahi layanan</span>
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noreferrer"
+                className="gap-2"
+              >
+                <span>Konsultasi via WhatsApp</span>
                 <ArrowRight size={17} aria-hidden="true" />
-              </Link>
+              </a>
             </Button>
 
             <Button
               variant="outline"
               asChild
-              className="min-h-[46px] rounded-lg border-white/30 bg-white/10 px-6 text-white hover:bg-white hover:text-[#0f1a17]"
+              className="min-h-[48px] rounded-lg border-white/75 bg-[#0c1614]/70 px-6 text-sm font-semibold text-white backdrop-blur-sm transition-colors duration-150 hover:bg-white hover:text-[#0c1614] active:scale-[0.98]"
             >
-              <Link href="/projects" className="gap-2">
-                <span>Lihat produk</span>
-                <ArrowUpRight size={17} aria-hidden="true" />
+              <Link href="/projects">
+                <span>Lihat Katalog Produk</span>
               </Link>
             </Button>
           </div>
+
+          <p className="mt-5 text-xs font-medium tracking-wide text-white/80 sm:text-sm">
+            Berdiri sejak 4 Juli 2020 · Tembalang, Semarang ·{" "}
+            <a
+              href={`tel:${siteConfig.phoneRaw}`}
+              className="underline decoration-white/50 underline-offset-4 transition-colors hover:text-white"
+            >
+              {siteConfig.phone}
+            </a>
+          </p>
         </div>
       </div>
 
-      {/* Seamless SVG Wave Transition (overlaps -2px to eliminate any mobile subpixel gap) */}
+      {/* Seamless SVG Wave Transition */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-[2px] left-0 right-0 z-10 w-full leading-none"

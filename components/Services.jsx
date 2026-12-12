@@ -58,16 +58,16 @@ const Services = () => {
           {/* Left Sticky Header */}
           <Reveal className="lg:sticky lg:top-28 lg:self-start">
             <h2 id="services-heading" className="h2 text-foreground">
-              Layanan &amp; Kapabilitas Inti
+              Layanan Instalasi, Perbaikan, dan Perawatan Listrik
             </h2>
-            <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Solusi mekanikal dan elektrikal menyeluruh untuk hunian, perkantoran, dan fasilitas industri di Semarang dan Jawa Tengah.
+            <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Dari jaringan rumah tangga hingga sistem distribusi pabrik dan perkantoran di Semarang serta Jawa Tengah.
             </p>
             <Link
               href="/contact"
               className="group mt-6 inline-flex min-h-[44px] items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary transition-colors duration-300 ease-premium hover:text-foreground"
             >
-              <span>Konsultasi Proyek</span>
+              <span>Jadwalkan Konsultasi Proyek</span>
               <ArrowRight
                 size={15}
                 aria-hidden="true"
@@ -117,7 +117,7 @@ const Services = () => {
 
                     <span
                       aria-hidden="true"
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md border transition-all duration-300 ease-premium ${
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md border transition-colors duration-200 ${
                         isOpen
                           ? "border-primary bg-primary text-primary-foreground"
                           : "border-border text-muted-foreground group-hover:border-primary group-hover:text-primary"
@@ -131,7 +131,7 @@ const Services = () => {
                     id={panelId}
                     role="region"
                     aria-labelledby={buttonId}
-                    className={`grid transition-all duration-500 ease-premium ${
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-premium ${
                       isOpen
                         ? "grid-rows-[1fr] opacity-100"
                         : "grid-rows-[0fr] opacity-0"

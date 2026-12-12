@@ -26,12 +26,12 @@ const Work = () => {
       <div className="container">
         <Reveal>
           <div className="mb-10 flex flex-col gap-5 sm:mb-12 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-[52ch]">
+            <div className="max-w-[54ch]">
               <h2 id="products-heading" className="section-title mb-3">
-                Produk Untuk Anda
+                Panel &amp; Perangkat Proteksi Listrik
               </h2>
               <p className="text-muted-foreground">
-                Kami berikan produk berkualitas tinggi, Silahkan anda melihat produk-produk kami lainnya.
+                Pilihan panel distribusi, kontrol pompa, smart home, dan penangkal petir elektrostatis untuk kebutuhan hunian maupun industri.
               </p>
             </div>
             <Button
@@ -46,76 +46,80 @@ const Work = () => {
           </div>
         </Reveal>
 
-        {/* Category 1: Panel (1 product per slide, swipeable, segmented bar indicator) */}
-        <div className="mb-12 sm:mb-14">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-3">
-            <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-              Panel
-            </h3>
-
-            {/* Segmented bar + numeric slide indicator */}
-            <div className="flex items-center gap-3" aria-label="Indikator slide panel">
+        {/* 3 balanced category columns so controls sit directly on the Panel item */}
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          {/* Category 1: Panel (slider + controls directly on this item) */}
+          <div className="min-w-0">
+            <div className="mb-5 flex items-center justify-between gap-3 border-b border-border pb-3">
+              <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+                Panel
+              </h3>
               <span className="text-xs font-semibold tabular-nums text-muted-foreground">
                 0{activeIndex + 1} / 0{panelProducts.length}
               </span>
-              <div className="flex items-center gap-1.5">
-                {panelProducts.map((item, idx) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => swiperRef.current?.slideTo(idx)}
-                    aria-label={`Tampilkan ${item.name}`}
-                    className={`h-1.5 rounded-sm transition-all duration-300 ease-premium ${
-                      activeIndex === idx
-                        ? "w-8 bg-primary"
-                        : "w-4 bg-border hover:bg-muted-foreground/50"
-                    }`}
-                  />
+            </div>
+
+            <div className="overflow-hidden">
+              <Swiper
+                onSwiper={(swiper) => {
+                  swiperRef.current = swiper;
+                }}
+                onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
+                slidesPerView={1}
+                spaceBetween={16}
+              >
+                {panelProducts.map((project) => (
+                  <SwiperSlide key={project.id}>
+                    <ProjectCard project={project} />
+                  </SwiperSlide>
                 ))}
-              </div>
+              </Swiper>
+            </div>
+
+            {/* Slide indicator directly below the Panel card */}
+            <div
+              className="mt-4 flex items-center gap-1.5"
+              aria-label="Navigasi slide panel"
+            >
+              {panelProducts.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => swiperRef.current?.slideTo(idx)}
+                  aria-label={`Tampilkan ${item.name}`}
+                  aria-current={activeIndex === idx ? "true" : undefined}
+                  className={`h-2 rounded-sm transition-[width,background-color] duration-300 ease-premium ${
+                    activeIndex === idx
+                      ? "w-8 bg-primary"
+                      : "w-4 bg-border hover:bg-muted-foreground/60"
+                  }`}
+                />
+              ))}
             </div>
           </div>
 
-          <div className="max-w-md overflow-hidden">
-            <Swiper
-              onSwiper={(swiper) => {
-                swiperRef.current = swiper;
-              }}
-              onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
-              slidesPerView={1}
-              spaceBetween={20}
-            >
-              {panelProducts.map((project) => (
-                <SwiperSlide key={project.id}>
-                  <ProjectCard project={project} />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          </div>
-        </div>
-
-        {/* Category 2 & 3: Smart Home & Penangkal Petir (compact below Panel) */}
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12">
-          <div>
+          {/* Category 2: Smart Home */}
+          <div className="min-w-0">
             <div className="mb-5 border-b border-border pb-3">
               <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                 Smart Home
               </h3>
             </div>
-            <div className="max-w-md">
+            <div className="space-y-6">
               {smartHomeProducts.map((project) => (
                 <ProjectCard key={project.id} project={project} />
               ))}
             </div>
           </div>
 
-          <div>
+          {/* Category 3: Penangkal Petir */}
+          <div className="min-w-0">
             <div className="mb-5 border-b border-border pb-3">
               <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                 Penangkal Petir
               </h3>
             </div>
-            <div className="max-w-md">
+            <div className="space-y-6">
               {lightningProducts.map((project) => (
                 <ProjectCard key={project.id} project={project} />
               ))}

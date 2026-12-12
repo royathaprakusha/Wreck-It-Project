@@ -10,6 +10,11 @@ export function Reveal({ children, className = "", delay = 0 }) {
     const el = ref.current;
     if (!el) return;
 
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -17,7 +22,7 @@ export function Reveal({ children, className = "", delay = 0 }) {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 0px 0px" }
     );
 
     observer.observe(el);
@@ -43,6 +48,11 @@ export function LineDraw({ className = "" }) {
     const el = ref.current;
     if (!el) return;
 
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -50,7 +60,7 @@ export function LineDraw({ className = "" }) {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.01 }
     );
 
     observer.observe(el);

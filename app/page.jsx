@@ -2,7 +2,19 @@ import About from "../components/About";
 import Hero from "../components/Hero";
 import Services from "../components/Services";
 import Work from "../components/Work";
+import Workflow from "../components/Workflow";
 import Reviews from "../components/Reviews";
+import Faq from "../components/Faq";
+import CtaSection from "../components/CtaSection";
+import { siteConfig } from "../lib/seo";
+
+export const metadata = {
+  title: siteConfig.title,
+  description: siteConfig.description,
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Home() {
   return (
@@ -11,7 +23,10 @@ export default function Home() {
       <About />
       <Services />
       <Work />
+      <Workflow />
       <Reviews />
+      <Faq />
+      <CtaSection />
     </div>
   );
 }

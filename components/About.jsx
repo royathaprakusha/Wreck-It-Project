@@ -9,25 +9,25 @@ const companyInfo = [
   {
     icon: MailIcon,
     label: "Email",
-    text: "circle@gmail.com",
-    href: "mailto:circle@gmail.com",
+    text: "info@circleengineering.com",
+    href: "mailto:info@circleengineering.com",
   },
   {
     icon: HomeIcon,
     label: "Alamat",
-    text: "Sendangguwo RT10/01, Kec. Tembalang, Kota Semarang, Jawa Tengah 52304",
+    text: "Sendangguwo RT 10/01, Kec. Tembalang, Kota Semarang, Jawa Tengah 52304",
   },
   {
     icon: PhoneCall,
     label: "Telepon",
-    text: "088803905669",
-    href: "tel:088803905669",
+    text: "+62 888-0390-5669",
+    href: "tel:+6288803905669",
   },
 ];
 
 const mission = [
-  "Memiliki sdm yang kompeten, berintegritas, dan tanggung jawab yang tinggi",
-  "Menyediakan produk yang berkualitas serta bergaransi",
+  "Memiliki SDM yang kompeten, berintegritas, dan bertanggung jawab tinggi",
+  "Menyediakan produk berkualitas yang disertai garansi",
   "Memberikan layanan purna jual yang prima, tepat, dan cepat",
 ];
 
@@ -41,11 +41,11 @@ const About = () => {
       <div className="container">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Reveal>
-            <h2 id="about-heading" className="h2 mb-5 max-w-[16ch]">
-              Kami merupakan penyedia jasa permasalahan elektrik
+            <h2 id="about-heading" className="h2 mb-5 max-w-[18ch]">
+              Mitra Mekanikal dan Elektrikal Sejak 2020
             </h2>
             <p className="max-w-[62ch] text-muted-foreground">
-              Wreck It Project adalah perusahaan yang bergerak di bidang mekanikal dan electrical di bidang lingkungan, transmisi, distribusi dan swasta. Didirikan pada 4 juli 2020 di Semarang dan bekerja sama dengan perusahaan dan instansi terbaik di Indonesia.
+              Wreck It Project menangani pekerjaan mekanikal dan elektrikal untuk sektor lingkungan, transmisi, distribusi, hingga fasilitas swasta. Berdiri pada 4 Juli 2020 di Semarang, kami bekerja sama dengan berbagai perusahaan dan instansi di Indonesia.
             </p>
           </Reveal>
 

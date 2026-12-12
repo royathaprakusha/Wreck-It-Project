@@ -7,9 +7,11 @@ import { AlignJustify, ArrowUpRight } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "./ui/sheet";
 import Logo from "./Logo";
 import { Button } from "./ui/button";
+import { buildWhatsAppUrl } from "../lib/seo";
 
 const links = [
   { path: "/", name: "Beranda" },
+  { path: "/#layanan", name: "Layanan" },
   { path: "/projects", name: "Produk" },
   { path: "/contact", name: "Kontak" },
 ];
@@ -17,6 +19,9 @@ const links = [
 const MobileNav = () => {
   const [open, setOpen] = useState(false);
   const path = usePathname();
+  const waHref = buildWhatsAppUrl(
+    "Halo Wreck It Project, saya ingin berkonsultasi mengenai kebutuhan instalasi atau perbaikan listrik."
+  );
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -58,18 +63,11 @@ const MobileNav = () => {
         </div>
 
         <div className="space-y-4 border-t border-border pt-6">
-          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            <span>Layanan Aktif</span>
-          </div>
           <a
-            href="https://wa.me/6288803905669"
+            href={waHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-[44px] w-full items-center justify-between rounded-full bg-primary px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[44px] w-full items-center justify-between rounded-lg bg-primary px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground transition-opacity hover:opacity-90 active:scale-[0.98]"
           >
             <span>WhatsApp Teknisi</span>
             <ArrowUpRight size={16} aria-hidden="true" />

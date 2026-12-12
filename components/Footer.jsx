@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { siteConfig, buildWhatsAppUrl } from "../lib/seo";
 
 const Footer = () => {
+  const waHref = buildWhatsAppUrl(
+    "Halo Wreck It Project, saya ingin berkonsultasi mengenai kebutuhan instalasi atau perbaikan listrik."
+  );
+
   return (
-    <footer className="relative overflow-hidden rounded-t-[1.75rem] bg-secondary pb-10 pt-14 text-secondary-foreground sm:rounded-t-[3.5rem] sm:pb-12 sm:pt-18 lg:rounded-t-[4.5rem]">
+    <footer className="relative overflow-hidden rounded-t-[1.75rem] bg-secondary pb-28 pt-14 text-secondary-foreground sm:rounded-t-[3.5rem] sm:pt-18 lg:rounded-t-[4.5rem] lg:pb-12">
       {/* Subtle reduced top-center ambient light */}
       <div
         aria-hidden="true"
@@ -49,8 +54,8 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  className="inline-flex min-h-[36px] items-center gap-1.5 font-medium text-primary transition-colors hover:text-secondary-foreground"
-                  href="https://wa.me/6288803905669"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-primary transition-colors hover:text-secondary-foreground"
+                  href={waHref}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -66,25 +71,30 @@ const Footer = () => {
               Lokasi Kantor Kami
             </h2>
             <address className="not-italic text-sm leading-relaxed text-secondary-foreground/80 sm:text-base">
-              Sendangguwo RT 10/01, Sendangguwo
+              {siteConfig.address.streetAddress}
               <br />
-              Tembalang, Kota Semarang
+              {siteConfig.address.addressLocality}
               <br />
-              Jawa Tengah, 52304
+              {siteConfig.address.addressRegion}, {siteConfig.address.postalCode}
             </address>
             <ul className="mt-6 flex flex-wrap gap-5 text-sm font-medium text-secondary-foreground/75">
               <li>
-                <Link href="/" className="hover:text-secondary-foreground">
+                <Link href="/" className="inline-flex min-h-[44px] items-center hover:text-secondary-foreground">
                   Beranda
                 </Link>
               </li>
               <li>
-                <Link href="/projects" className="hover:text-secondary-foreground">
+                <Link href="/#layanan" className="inline-flex min-h-[44px] items-center hover:text-secondary-foreground">
+                  Layanan
+                </Link>
+              </li>
+              <li>
+                <Link href="/projects" className="inline-flex min-h-[44px] items-center hover:text-secondary-foreground">
                   Produk
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-secondary-foreground">
+                <Link href="/contact" className="inline-flex min-h-[44px] items-center hover:text-secondary-foreground">
                   Kontak
                 </Link>
               </li>
@@ -99,7 +109,7 @@ const Footer = () => {
               <iframe
                 className="h-full w-full"
                 title="Peta lokasi Wreck It Project"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.978146928554!2d110.4578907!3d-7.0118528!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708d8d67d2f851%3A0x8ecb685a7256f336!2sCircle%20Engineering!5e0!3m2!1sen!2sid!4v1714222815512!5m2!1sen!2sid"
+                src={siteConfig.mapsEmbedUrl}
                 allowFullScreen
                 loading="lazy"
               />

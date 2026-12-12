@@ -78,9 +78,28 @@
     text-wrap: balance;
   }
 
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  a[href],
+  summary,
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
+  select:focus-visible,
   textarea:focus-visible,
   [role="tab"]:focus-visible {
     outline: 2px solid hsl(var(--ring));
@@ -178,18 +197,16 @@
   transform: scale(1.15);
 }
 
-/* Scroll Reveal */
+/* Progressive Reveal — never traps headings or tall sections at opacity: 0 */
 .reveal-hidden {
-  opacity: 0;
-  transform: translateY(32px);
+  opacity: 1;
+  transform: translateY(10px);
 }
 
 .reveal-visible {
   opacity: 1;
   transform: translateY(0);
-  transition:
-    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* 1px horizontal line draw on scroll */

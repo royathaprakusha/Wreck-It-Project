@@ -18,9 +18,14 @@ const Reviews = () => {
     >
       <div className="container">
         <Reveal>
-          <h2 id="clients-heading" className="section-title mb-8 sm:mb-10">
-            Client Kami
-          </h2>
+          <div className="mb-8 max-w-[54ch] sm:mb-10">
+            <h2 id="clients-heading" className="section-title mb-3">
+              Dipercaya Perusahaan dan Instansi
+            </h2>
+            <p className="text-muted-foreground">
+              Sebagian mitra sektor industri, keuangan, dan layanan kesehatan yang telah menggunakan layanan kami.
+            </p>
+          </div>
         </Reveal>
 
         <ul className="grid grid-cols-2 border-l border-t border-border sm:grid-cols-3 xl:grid-cols-6">
@@ -34,7 +39,7 @@ const Reviews = () => {
                 width={180}
                 height={96}
                 sizes="(min-width: 1280px) 15vw, (min-width: 640px) 28vw, 45vw"
-                alt=""
+                alt={`Logo ${name}`}
                 className="h-14 w-full object-contain transition-transform duration-500 ease-premium group-hover:scale-105"
               />
               <span className="text-[0.7rem] font-semibold leading-snug text-muted-foreground sm:text-xs">

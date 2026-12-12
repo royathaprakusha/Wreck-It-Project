@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { PhoneCall, Mail, Share2, Check } from "lucide-react";
+import { siteConfig, buildWhatsAppUrl } from "../lib/seo";
 
 function WhatsAppIcon({ size = 18 }) {
   return (
@@ -20,10 +21,14 @@ function WhatsAppIcon({ size = 18 }) {
 const FloatingSocialBar = () => {
   const [copied, setCopied] = useState(false);
 
+  const waHref = buildWhatsAppUrl(
+    "Halo Wreck It Project, saya ingin berkonsultasi mengenai kebutuhan instalasi atau perbaikan listrik."
+  );
+
   const handleShare = async () => {
     const shareData = {
-      title: "Wreck It Project — Jasa Instalasi & Perbaikan Listrik",
-      text: "Solusi mekanikal & elektrikal terpercaya di Semarang dan Jawa Tengah.",
+      title: siteConfig.title,
+      text: siteConfig.description,
       url: typeof window !== "undefined" ? window.location.href : "",
     };
 
@@ -50,68 +55,100 @@ const FloatingSocialBar = () => {
   const items = [
     {
       label: "WhatsApp",
-      sub: "+62 888-0390-5669",
-      href: "https://wa.me/6288803905669",
+      sub: siteConfig.phone,
+      href: waHref,
       external: true,
       icon: WhatsAppIcon,
-      accent: "bg-emerald-600 text-white hover:bg-emerald-700",
+      accent: "bg-emerald-700 text-white hover:bg-emerald-800",
     },
     {
       label: "Telepon",
-      sub: "088803905669",
-      href: "tel:+6288803905669",
+      sub: siteConfig.phone,
+      href: `tel:${siteConfig.phoneRaw}`,
       external: false,
       icon: PhoneCall,
-      accent: "bg-primary text-primary-foreground hover:opacity-95",
+      accent: "bg-primary text-primary-foreground hover:opacity-90",
     },
     {
       label: "Email",
-      sub: "info@circleengineering.com",
-      href: "mailto:info@circleengineering.com",
+      sub: siteConfig.email,
+      href: `mailto:${siteConfig.email}`,
       external: false,
       icon: Mail,
-      accent: "bg-secondary text-secondary-foreground hover:opacity-95",
+      accent: "bg-secondary text-secondary-foreground hover:opacity-90",
     },
   ];
 
   return (
-    <aside
-      aria-label="Floating social & contact bar"
-      className="fixed right-0 top-1/2 z-40 flex -translate-y-1/2 flex-col items-end gap-1.5"
-    >
-      {items.map(({ label, sub, href, external, icon: Icon, accent }) => (
-        <a
-          key={label}
-          href={href}
-          target={external ? "_blank" : undefined}
-          rel={external ? "noreferrer" : undefined}
-          aria-label={`${label}: ${sub}`}
-          className={`group flex h-10 items-center overflow-hidden rounded-l-lg shadow-sm transition-all duration-500 ease-premium sm:h-11 ${accent}`}
-        >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center sm:h-11 sm:w-11">
-            <Icon size={18} aria-hidden="true" />
-          </span>
-          <span className="hidden max-w-0 overflow-hidden whitespace-nowrap pr-0 text-left transition-all duration-500 ease-premium md:block md:group-hover:max-w-[200px] md:group-hover:pr-4">
-            <span className="block text-xs font-bold leading-tight">{label}</span>
-            <span className="block text-[10px] opacity-85">{sub}</span>
-          </span>
-        </a>
-      ))}
-
-      <button
-        type="button"
-        onClick={handleShare}
-        aria-label={copied ? "Link tersalin" : "Bagikan halaman ini"}
-        className="group flex h-10 items-center overflow-hidden rounded-l-lg border border-r-0 border-border bg-card text-foreground shadow-sm transition-all duration-500 ease-premium hover:border-primary hover:text-primary sm:h-11"
+    <>
+      {/* Desktop (>= 1024px): slim right-edge floating contact bar */}
+      <aside
+        aria-label="Kontak cepat"
+        className="fixed right-0 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-1.5 lg:flex"
       >
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center sm:h-11 sm:w-11">
-          {copied ? <Check size={17} aria-hidden="true" /> : <Share2 size={17} aria-hidden="true" />}
-        </span>
-        <span className="hidden max-w-0 overflow-hidden whitespace-nowrap pr-0 text-left text-xs font-semibold transition-all duration-500 ease-premium md:block md:group-hover:max-w-[140px] md:group-hover:pr-4">
-          {copied ? "Link Tersalin" : "Bagikan"}
-        </span>
-      </button>
-    </aside>
+        {items.map(({ label, sub, href, external, icon: Icon, accent }) => (
+          <a
+            key={label}
+            href={href}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noreferrer" : undefined}
+            aria-label={`${label}: ${sub}`}
+            className={`group flex h-11 items-center overflow-hidden rounded-l-lg shadow-sm transition-[background-color,opacity,color] duration-200 ${accent}`}
+          >
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center">
+              <Icon size={18} aria-hidden="true" />
+            </span>
+            <span className="max-w-0 overflow-hidden whitespace-nowrap pr-0 text-left transition-[max-width,padding] duration-300 ease-premium group-hover:max-w-[220px] group-hover:pr-4 group-focus-visible:max-w-[220px] group-focus-visible:pr-4">
+              <span className="block text-xs font-bold leading-tight">{label}</span>
+              <span className="block text-[11px] opacity-90">{sub}</span>
+            </span>
+          </a>
+        ))}
+
+        <button
+          type="button"
+          onClick={handleShare}
+          aria-label={copied ? "Link tersalin" : "Bagikan halaman ini"}
+          className="group flex h-11 items-center overflow-hidden rounded-l-lg border border-r-0 border-border bg-card text-foreground shadow-sm transition-colors duration-200 hover:border-primary hover:text-primary"
+        >
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center">
+            {copied ? (
+              <Check size={17} aria-hidden="true" />
+            ) : (
+              <Share2 size={17} aria-hidden="true" />
+            )}
+          </span>
+          <span className="max-w-0 overflow-hidden whitespace-nowrap pr-0 text-left text-xs font-semibold transition-[max-width,padding] duration-300 ease-premium group-hover:max-w-[140px] group-hover:pr-4 group-focus-visible:max-w-[140px] group-focus-visible:pr-4">
+            {copied ? "Link Tersalin" : "Bagikan"}
+          </span>
+        </button>
+      </aside>
+
+      {/* Mobile & Tablet (< 1024px): clean bottom sticky action bar */}
+      <nav
+        aria-label="Aksi kontak cepat"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-md lg:hidden"
+      >
+        <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-emerald-800 active:scale-[0.98]"
+          >
+            <WhatsAppIcon size={17} />
+            <span>WhatsApp</span>
+          </a>
+          <a
+            href={`tel:${siteConfig.phoneRaw}`}
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-foreground/25 bg-card px-4 text-sm font-semibold text-foreground transition-colors duration-150 hover:border-primary hover:text-primary active:scale-[0.98]"
+          >
+            <PhoneCall size={17} aria-hidden="true" />
+            <span>Telepon</span>
+          </a>
+        </div>
+      </nav>
+    </>
   );
 };
 

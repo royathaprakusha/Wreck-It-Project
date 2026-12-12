@@ -1,6 +1,15 @@
 import Form from "../../components/Form";
 import { MailIcon, HomeIcon, PhoneCall } from "lucide-react";
 
+export const metadata = {
+  title: "Kontak & Konsultasi Proyek Listrik",
+  description:
+    "Hubungi Wreck It Project di Semarang untuk konsultasi instalasi listrik baru, tambah daya, perbaikan korsleting, atau pengadaan panel ATS dan LVMDP.",
+  alternates: {
+    canonical: "/contact",
+  },
+};
+
 const contactItems = [
   {
     icon: MailIcon,
