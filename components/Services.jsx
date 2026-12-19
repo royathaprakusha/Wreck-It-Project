@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Plus, Minus, Wrench, Settings, ClipboardPlus, Lightbulb } from "lucide-react";
 import { Reveal } from "./Reveal";
+import { buildWhatsAppUrl, siteConfig } from "../lib/seo";
 
 const servicesData = [
   {
@@ -64,7 +65,7 @@ const Services = () => {
               Dari jaringan rumah tangga hingga sistem distribusi pabrik dan perkantoran di Semarang serta Jawa Tengah.
             </p>
             <Link
-              href="/contact"
+              href="/kontak"
               className="group mt-6 inline-flex min-h-[44px] items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary transition-colors duration-300 ease-premium hover:text-foreground"
             >
               <span>Jadwalkan Konsultasi Proyek</span>
@@ -145,6 +146,19 @@ const Services = () => {
                         <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
                           {specs}
                         </p>
+                        <div className="mt-4">
+                          <a
+                            href={buildWhatsAppUrl(
+                              `Halo ${siteConfig.name}, saya ingin berkonsultasi mengenai layanan ${title}.`
+                            )}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-foreground underline underline-offset-4 transition-colors hover:text-primary"
+                          >
+                            <span>Konsultasi layanan ini</span>
+                            <ArrowRight size={14} aria-hidden="true" />
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </div>

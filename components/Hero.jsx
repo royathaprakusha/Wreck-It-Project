@@ -63,7 +63,7 @@ const Hero = () => {
               asChild
               className="min-h-[48px] rounded-lg border-white/75 bg-[#0c1614]/70 px-6 text-sm font-semibold text-white backdrop-blur-sm transition-colors duration-150 hover:bg-white hover:text-[#0c1614] active:scale-[0.98]"
             >
-              <Link href="/projects">
+              <Link href="/produk">
                 <span>Lihat Katalog Produk</span>
               </Link>
             </Button>

@@ -1,31 +1,21 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import Link from "next/link";
-
-const links = [
-  { path: "/", name: "Beranda" },
-  { path: "/#layanan", name: "Layanan" },
-  { path: "/projects", name: "Produk" },
-  { path: "/contact", name: "Kontak" },
-];
+import { navLinks, useActiveNav } from "../hooks/useActiveNav";
 
 const Nav = ({ containerStyles = "", linkStyles = "" }) => {
-  const path = usePathname();
+  const { isLinkActive, handleLinkClick } = useActiveNav();
 
   return (
     <nav aria-label="Navigasi utama" className={containerStyles}>
-      {links.map((link) => {
-        const isCurrentPage =
-          link.path === path ||
-          (link.path !== "/" &&
-            !link.path.startsWith("/#") &&
-            path.startsWith(`${link.path}/`));
+      {navLinks.map((link) => {
+        const isCurrentPage = isLinkActive(link.path);
 
         return (
           <Link
             href={link.path}
             key={link.path}
+            onClick={() => handleLinkClick(link.path)}
             aria-current={isCurrentPage ? "page" : undefined}
             className={`group relative py-2 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-200 ${
               isCurrentPage

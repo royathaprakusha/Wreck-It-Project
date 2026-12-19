@@ -1,0 +1,26 @@
+# Wreck It Project
+
+> Perusahaan mekanikal dan elektrikal di Semarang, Jawa Tengah, berdiri sejak 4 Juli 2020. Melayani instalasi, perbaikan, perawatan listrik, serta pengadaan panel untuk rumah tangga, perkantoran, pabrik, transmisi, dan distribusi.
+
+## Layanan Utama
+- Pemasangan Instalasi Listrik Baru
+- Pengurusan Pasang Baru & Tambah Daya Listrik
+- Perbaikan Instalasi Listrik
+- Inspeksi & Perawatan Instalasi Listrik
+
+## Katalog Produk
+- [Panel ATS](/produk/panel-ats): Saklar transfer otomatis antara sumber listrik utama dan genset.
+- [Panel Pompa](/produk/panel-pompa): Panel kontrol motor pompa listrik 1 phase dan 3 phase.
+- [Smart Home](/produk/smart-home): Sistem kontrol peralatan listrik dan pencahayaan terpusat.
+- [Penangkal Petir Elektro Statis](/produk/penangkal-petir): Sistem proteksi petir elektrostatik.
+- [Panel LVMDP & SDP](/produk/panel-lvmdp-sdp): Panel distribusi utama dan sub-distribusi tegangan rendah.
+
+## Halaman Penting
+- [Beranda](/): Profil perusahaan, layanan, alur kerja, produk, FAQ, dan konsultasi.
+- [Katalog Produk](/produk): Daftar lengkap panel, smart home, dan penangkal petir.
+- [Kontak](/kontak): Formulir konsultasi, alamat kantor, telepon, WhatsApp, dan email.
+
+## Kontak Resmi
+- Alamat: Sendangguwo RT 10/01, Kec. Tembalang, Kota Semarang, Jawa Tengah 52304
+- Telepon / WhatsApp: +62 888-0390-5669
+- Email: info@circleengineering.com

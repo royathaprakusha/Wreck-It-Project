@@ -3,25 +3,26 @@
 import { Building2, MailIcon, HomeIcon, PhoneCall } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs";
 import { Reveal } from "./Reveal";
+import { siteConfig } from "../lib/seo";
 
 const companyInfo = [
-  { icon: Building2, label: "Nama", text: "Wreck It Project" },
+  { icon: Building2, label: "Nama", text: siteConfig.name },
   {
     icon: MailIcon,
     label: "Email",
-    text: "info@circleengineering.com",
-    href: "mailto:info@circleengineering.com",
+    text: siteConfig.email,
+    href: `mailto:${siteConfig.email}`,
   },
   {
     icon: HomeIcon,
     label: "Alamat",
-    text: "Sendangguwo RT 10/01, Kec. Tembalang, Kota Semarang, Jawa Tengah 52304",
+    text: `${siteConfig.address.streetAddress}, ${siteConfig.address.addressLocality}, ${siteConfig.address.addressRegion} ${siteConfig.address.postalCode}`,
   },
   {
     icon: PhoneCall,
     label: "Telepon",
-    text: "+62 888-0390-5669",
-    href: "tel:+6288803905669",
+    text: siteConfig.phone,
+    href: `tel:${siteConfig.phoneRaw}`,
   },
 ];
 

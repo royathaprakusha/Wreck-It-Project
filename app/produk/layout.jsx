@@ -3,10 +3,10 @@ export const metadata = {
   description:
     "Lihat katalog produk Wreck It Project: Panel ATS, Panel Pompa, Panel LVMDP & SDP, sistem Smart Home, dan Penangkal Petir Elektrostatis untuk rumah hingga industri.",
   alternates: {
-    canonical: "/projects",
+    canonical: "/produk",
   },
 };
 
-export default function ProjectsLayout({ children }) {
+export default function ProdukLayout({ children }) {
   return children;
 }

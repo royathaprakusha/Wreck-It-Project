@@ -1,4 +1,5 @@
 import { Outfit } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import ThemeProvider from "../components/ThemeProvider";
 import Header from "../components/Header";
@@ -6,6 +7,7 @@ import Footer from "../components/Footer";
 import FloatingSocialBar from "../components/FloatingSocialBar";
 import {
   siteConfig,
+  isPreviewDeployment,
   getLocalBusinessJsonLd,
   getWebSiteJsonLd,
 } from "../lib/seo";
@@ -57,11 +59,11 @@ export const metadata = {
     images: [siteConfig.ogImage],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: !isPreviewDeployment,
+    follow: !isPreviewDeployment,
     googleBot: {
-      index: true,
-      follow: true,
+      index: !isPreviewDeployment,
+      follow: !isPreviewDeployment,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
@@ -79,10 +81,22 @@ export const metadata = {
 export default function RootLayout({ children }) {
   const localBusinessJsonLd = getLocalBusinessJsonLd();
   const webSiteJsonLd = getWebSiteJsonLd();
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
     <html lang="id" suppressHydrationWarning>
       <body className={outfit.className}>
+        {gaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId}');`}
+            </Script>
+          </>
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

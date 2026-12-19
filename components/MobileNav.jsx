@@ -2,23 +2,16 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { AlignJustify, ArrowUpRight } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "./ui/sheet";
 import Logo from "./Logo";
 import { Button } from "./ui/button";
 import { buildWhatsAppUrl } from "../lib/seo";
-
-const links = [
-  { path: "/", name: "Beranda" },
-  { path: "/#layanan", name: "Layanan" },
-  { path: "/projects", name: "Produk" },
-  { path: "/contact", name: "Kontak" },
-];
+import { navLinks, useActiveNav } from "../hooks/useActiveNav";
 
 const MobileNav = () => {
   const [open, setOpen] = useState(false);
-  const path = usePathname();
+  const { isLinkActive, handleLinkClick } = useActiveNav();
   const waHref = buildWhatsAppUrl(
     "Halo Wreck It Project, saya ingin berkonsultasi mengenai kebutuhan instalasi atau perbaikan listrik."
   );
@@ -40,16 +33,17 @@ const MobileNav = () => {
         <div className="flex flex-col gap-y-10 pt-2">
           <Logo />
           <nav aria-label="Navigasi mobile" className="flex flex-col divide-y divide-border">
-            {links.map((link) => {
-              const isCurrent =
-                link.path === path ||
-                (link.path !== "/" && path.startsWith(`${link.path}/`));
+            {navLinks.map((link) => {
+              const isCurrent = isLinkActive(link.path);
 
               return (
                 <Link
                   key={link.path}
                   href={link.path}
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    handleLinkClick(link.path);
+                    setOpen(false);
+                  }}
                   aria-current={isCurrent ? "page" : undefined}
                   className={`py-4 text-xl font-semibold transition-colors ${
                     isCurrent ? "text-primary" : "text-foreground hover:text-primary"

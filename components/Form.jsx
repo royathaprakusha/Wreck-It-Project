@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
-import { User, MailIcon, ArrowRightIcon, MessageSquare } from "lucide-react";
+import { User, MailIcon, ArrowRightIcon, MessageSquare, ChevronDown } from "lucide-react";
 import { siteConfig, buildWhatsAppUrl } from "../lib/seo";
 
 const serviceOptions = [
@@ -65,7 +65,7 @@ const Form = ({ compact = false }) => {
       </div>
 
       {compact ? (
-        <div className="relative">
+        <div className="relative flex items-center">
           <label className="sr-only" htmlFor="cta-service">
             Jenis Layanan
           </label>
@@ -73,7 +73,7 @@ const Form = ({ compact = false }) => {
             id="cta-service"
             name="service"
             defaultValue={serviceOptions[0]}
-            className="h-12 w-full rounded-xl border border-input bg-background px-4 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-12 w-full appearance-none rounded-xl border border-input bg-background pl-8 pr-12 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {serviceOptions.map((option) => (
               <option key={option} value={option}>
@@ -81,6 +81,11 @@ const Form = ({ compact = false }) => {
               </option>
             ))}
           </select>
+          <ChevronDown
+            className="pointer-events-none absolute right-4 text-muted-foreground"
+            size={18}
+            aria-hidden="true"
+          />
         </div>
       ) : (
         <div className="relative flex items-center">

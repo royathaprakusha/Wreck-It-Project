@@ -20,6 +20,7 @@ const Work = () => {
 
   return (
     <section
+      id="produk"
       aria-labelledby="products-heading"
       className="border-t border-border py-14 sm:py-20 lg:py-24"
     >
@@ -39,7 +40,7 @@ const Work = () => {
               asChild
               className="min-h-[44px] self-start rounded-lg px-5 md:self-auto"
             >
-              <Link href="/projects" className="gap-2">
+              <Link href="/produk" className="gap-2">
                 Lihat Semua Produk <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </Button>

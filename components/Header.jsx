@@ -33,7 +33,7 @@ const Header = () => {
 
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
-              href="/contact"
+              href="/kontak"
               className="hidden sm:inline-flex min-h-[40px] items-center rounded-lg bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-primary-foreground transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]"
             >
               <span>Konsultasi</span>

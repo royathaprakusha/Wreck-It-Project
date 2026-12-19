@@ -7,7 +7,7 @@ const ProjectCard = ({ project }) => {
   return (
     <article className="group">
       <Link
-        href={`/projects/${project.id}`}
+        href={`/produk/${project.id}`}
         aria-label={`Lihat detail ${project.name}`}
         className="block focus-visible:outline-none"
       >
@@ -17,8 +17,10 @@ const ProjectCard = ({ project }) => {
               src={project.image}
               width={720}
               height={540}
-              sizes="(min-width: 1024px) 42vw, (min-width: 640px) 48vw, 100vw"
-              alt={project.name}
+              loading="eager"
+              decoding="async"
+              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+              alt={`${project.name} — ${project.category}`}
               className="h-full w-full object-contain"
             />
           </div>

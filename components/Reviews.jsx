@@ -38,6 +38,8 @@ const Reviews = () => {
                 src={image}
                 width={180}
                 height={96}
+                loading="eager"
+                decoding="async"
                 sizes="(min-width: 1280px) 15vw, (min-width: 640px) 28vw, 45vw"
                 alt={`Logo ${name}`}
                 className="h-14 w-full object-contain transition-transform duration-500 ease-premium group-hover:scale-105"

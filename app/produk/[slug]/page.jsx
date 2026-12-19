@@ -32,12 +32,12 @@ export function generateMetadata({ params }) {
     title: product.name,
     description,
     alternates: {
-      canonical: `/projects/${product.id}`,
+      canonical: `/produk/${product.id}`,
     },
     openGraph: {
       title: `${product.name} | ${siteConfig.name}`,
       description,
-      url: `/projects/${product.id}`,
+      url: `/produk/${product.id}`,
       images: [
         {
           url: product.image,
@@ -62,8 +62,8 @@ const ProductDetail = ({ params }) => {
   const productJsonLd = getProductJsonLd(product);
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: "Beranda", path: "/" },
-    { name: "Produk", path: "/projects" },
-    { name: product.name, path: `/projects/${product.id}` },
+    { name: "Produk", path: "/produk" },
+    { name: product.name, path: `/produk/${product.id}` },
   ]);
 
   const waHref = buildWhatsAppUrl(
@@ -93,7 +93,7 @@ const ProductDetail = ({ params }) => {
             Beranda
           </Link>
           <ChevronRight size={14} aria-hidden="true" />
-          <Link href="/projects" className="transition-colors hover:text-primary">
+          <Link href="/produk" className="transition-colors hover:text-primary">
             Produk
           </Link>
           <ChevronRight size={14} aria-hidden="true" />
@@ -103,7 +103,7 @@ const ProductDetail = ({ params }) => {
         </nav>
 
         <Link
-          href="/projects"
+          href="/produk"
           className="mb-8 inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
         >
           <ArrowLeft size={17} aria-hidden="true" />
@@ -116,6 +116,8 @@ const ProductDetail = ({ params }) => {
               src={product.image}
               alt={`${product.name} — ${product.category}`}
               fill
+              loading="eager"
+              fetchPriority="high"
               sizes="(min-width: 1024px) 58vw, 100vw"
               className="object-contain p-6 sm:p-10"
               priority
@@ -140,6 +142,12 @@ const ProductDetail = ({ params }) => {
                 <span>Konsultasi Produk</span>
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
+              <Link
+                href="/kontak"
+                className="inline-flex min-h-[46px] items-center rounded-lg border border-border bg-card px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                Kirim Pesan
+              </Link>
             </div>
           </div>
         </article>
@@ -150,7 +158,7 @@ const ProductDetail = ({ params }) => {
               Produk Lainnya
             </h2>
             <Link
-              href="/projects"
+              href="/produk"
               className="inline-flex min-h-[44px] items-center text-sm font-medium text-primary underline underline-offset-4 transition-colors hover:text-foreground"
             >
               Lihat semua produk

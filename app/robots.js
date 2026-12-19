@@ -1,6 +1,17 @@
-import { siteConfig } from "../lib/seo";
+import { siteConfig, isPreviewDeployment } from "../lib/seo";
 
 export default function robots() {
+  if (isPreviewDeployment) {
+    return {
+      rules: [
+        {
+          userAgent: "*",
+          disallow: "/",
+        },
+      ],
+    };
+  }
+
   return {
     rules: [
       {

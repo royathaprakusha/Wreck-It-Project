@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Form from "./Form";
 import { siteConfig, buildWhatsAppUrl } from "../lib/seo";
 
@@ -21,7 +22,7 @@ const CtaSection = () => {
             <p className="mt-4 max-w-[44ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
               Ceritakan lokasi dan jenis pekerjaan yang dibutuhkan. Tim Wreck It Project siap menindaklanjuti melalui WhatsApp atau telepon.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm">
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-sm">
               <a
                 href={waHref}
                 target="_blank"
@@ -30,6 +31,12 @@ const CtaSection = () => {
               >
                 WhatsApp: {siteConfig.phone}
               </a>
+              <Link
+                href="/kontak"
+                className="inline-flex min-h-[44px] items-center font-medium text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+              >
+                Lihat alamat &amp; peta
+              </Link>
             </div>
           </div>
 

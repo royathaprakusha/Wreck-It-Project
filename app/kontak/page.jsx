@@ -1,12 +1,13 @@
 import Form from "../../components/Form";
 import { MailIcon, HomeIcon, PhoneCall } from "lucide-react";
+import { siteConfig, getContactPageJsonLd } from "../../lib/seo";
 
 export const metadata = {
   title: "Kontak & Konsultasi Proyek Listrik",
   description:
     "Hubungi Wreck It Project di Semarang untuk konsultasi instalasi listrik baru, tambah daya, perbaikan korsleting, atau pengadaan panel ATS dan LVMDP.",
   alternates: {
-    canonical: "/contact",
+    canonical: "/kontak",
   },
 };
 
@@ -14,31 +15,39 @@ const contactItems = [
   {
     icon: MailIcon,
     label: "Email",
-    text: "info@circleengineering.com",
-    href: "mailto:info@circleengineering.com",
+    text: siteConfig.email,
+    href: `mailto:${siteConfig.email}`,
   },
   {
     icon: HomeIcon,
     label: "Alamat",
-    text: "Sendangguwo RT 10/01, Kec. Tembalang, Kota Semarang, Jawa Tengah 52304",
+    text: `${siteConfig.address.streetAddress}, ${siteConfig.address.addressLocality}, ${siteConfig.address.addressRegion} ${siteConfig.address.postalCode}`,
   },
   {
     icon: PhoneCall,
     label: "Telepon / WhatsApp",
-    text: "+62 888-0390-5669",
-    href: "tel:+6288803905669",
+    text: siteConfig.phone,
+    href: `tel:${siteConfig.phoneRaw}`,
   },
 ];
 
-const Contact = () => {
+const KontakPage = () => {
+  const contactPageJsonLd = getContactPageJsonLd();
+
   return (
     <section className="py-12 sm:py-16 lg:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(contactPageJsonLd),
+        }}
+      />
       <div className="container">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div className="flex flex-col justify-center">
             <h1 className="h1 mb-5 max-w-[13ch]">Mari Bekerja Sama</h1>
             <p className="subtitle mb-8 max-w-[44ch]">
-              Konsultasikan kebutuhan instalasi listrik baru, tambah daya, perbaikan, atau pengadaan panel industri Anda bersama tim teknisi Wreck It Project.
+              Konsultasikan kebutuhan instalasi listrik baru, tambah daya, perbaikan, atau pengadaan panel industri Anda bersama tim teknisi {siteConfig.name}.
             </p>
             <ul className="divide-y divide-border border-y border-border">
               {contactItems.map(({ icon: Icon, label, text, href }) => (
@@ -65,7 +74,7 @@ const Contact = () => {
           </div>
 
           <div className="rounded-xl border border-border bg-card p-6 sm:p-8 lg:p-10">
-            <h2 className="mb-6 text-2xl font-semibold">Kirim pesan</h2>
+            <h2 className="mb-6 text-2xl font-semibold">Kirim Pesan</h2>
             <Form />
           </div>
         </div>
@@ -74,4 +83,4 @@ const Contact = () => {
   );
 };
 
-export default Contact;
+export default KontakPage;
