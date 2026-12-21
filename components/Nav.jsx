@@ -17,7 +17,7 @@ const Nav = ({ containerStyles = "", linkStyles = "" }) => {
             key={link.path}
             onClick={() => handleLinkClick(link.path)}
             aria-current={isCurrentPage ? "page" : undefined}
-            className={`group relative py-2 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-200 ${
+            className={`group relative inline-flex min-h-[44px] items-center text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-200 ${
               isCurrentPage
                 ? "text-primary"
                 : "text-foreground/80 hover:text-foreground"

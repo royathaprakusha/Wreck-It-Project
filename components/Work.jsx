@@ -77,9 +77,9 @@ const Work = () => {
               </Swiper>
             </div>
 
-            {/* Slide indicator directly below the Panel card */}
+            {/* Slide indicator directly below the Panel card (44px touch target) */}
             <div
-              className="mt-4 flex items-center gap-1.5"
+              className="mt-2 flex items-center gap-1"
               aria-label="Navigasi slide panel"
             >
               {panelProducts.map((item, idx) => (
@@ -89,12 +89,17 @@ const Work = () => {
                   onClick={() => swiperRef.current?.slideTo(idx)}
                   aria-label={`Tampilkan ${item.name}`}
                   aria-current={activeIndex === idx ? "true" : undefined}
-                  className={`h-2 rounded-sm transition-[width,background-color] duration-300 ease-premium ${
-                    activeIndex === idx
-                      ? "w-8 bg-primary"
-                      : "w-4 bg-border hover:bg-muted-foreground/60"
-                  }`}
-                />
+                  className="inline-flex min-h-[44px] items-center px-1"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`block h-2 rounded-sm transition-[width,background-color] duration-300 ease-premium ${
+                      activeIndex === idx
+                        ? "w-8 bg-primary"
+                        : "w-4 bg-border hover:bg-muted-foreground/60"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
           </div>

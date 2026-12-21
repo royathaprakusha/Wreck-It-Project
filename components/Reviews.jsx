@@ -42,7 +42,7 @@ const Reviews = () => {
                 decoding="async"
                 sizes="(min-width: 1280px) 15vw, (min-width: 640px) 28vw, 45vw"
                 alt={`Logo ${name}`}
-                className="h-14 w-full object-contain transition-transform duration-500 ease-premium group-hover:scale-105"
+                className="h-14 w-full object-contain opacity-80 grayscale transition-[filter,opacity,transform] duration-300 ease-premium group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0"
               />
               <span className="text-[0.7rem] font-semibold leading-snug text-muted-foreground sm:text-xs">
                 {name}

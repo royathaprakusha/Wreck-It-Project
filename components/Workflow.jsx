@@ -23,9 +23,9 @@ const Workflow = () => {
           {siteConfig.workflowSteps.map(({ step, title, description }) => (
             <li
               key={step}
-              className="flex flex-col border-t-2 border-primary/40 pt-5"
+              className="flex flex-col border-t border-border pt-5"
             >
-              <span className="mb-3 text-xs font-semibold tracking-[0.16em] text-primary tabular-nums">
+              <span className="mb-3 text-xs font-semibold tracking-[0.14em] text-muted-foreground tabular-nums">
                 {step}
               </span>
               <h3 className="mb-2 text-lg font-semibold leading-snug text-foreground">

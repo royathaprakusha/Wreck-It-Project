@@ -30,31 +30,31 @@ const Footer = () => {
         {/* 3-Column Grid */}
         <div className="grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[0.9fr_1fr_1.1fr] lg:gap-12 lg:py-14">
           <div className="min-w-0">
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-secondary-foreground/60">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-secondary-foreground/75">
               Kontak
             </h2>
-            <ul className="space-y-3 text-sm text-secondary-foreground/80 sm:text-base">
+            <ul className="space-y-3 text-sm text-secondary-foreground/90 sm:text-base">
               <li>
-                <span className="block text-xs text-secondary-foreground/55">Telepon</span>
+                <span className="block text-xs text-secondary-foreground/75">Telepon</span>
                 <a
-                  className="inline-flex min-h-[36px] items-center transition-colors hover:text-secondary-foreground"
-                  href="tel:+6288803905669"
+                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-white"
+                  href={`tel:${siteConfig.phoneRaw}`}
                 >
-                  +62 888-0390-5669
+                  {siteConfig.phone}
                 </a>
               </li>
               <li>
-                <span className="block text-xs text-secondary-foreground/55">Email</span>
+                <span className="block text-xs text-secondary-foreground/75">Email</span>
                 <a
-                  className="inline-flex min-h-[36px] items-center break-all transition-colors hover:text-secondary-foreground"
-                  href="mailto:info@circleengineering.com"
+                  className="inline-flex min-h-[44px] items-center break-all transition-colors hover:text-white"
+                  href={`mailto:${siteConfig.email}`}
                 >
-                  info@circleengineering.com
+                  {siteConfig.email}
                 </a>
               </li>
               <li>
                 <a
-                  className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-primary transition-colors hover:text-secondary-foreground"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-[#5eead4] underline decoration-[#5eead4]/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
                   href={waHref}
                   target="_blank"
                   rel="noreferrer"
@@ -67,34 +67,34 @@ const Footer = () => {
           </div>
 
           <div className="min-w-0">
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-secondary-foreground/60">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-secondary-foreground/75">
               Lokasi Kantor Kami
             </h2>
-            <address className="not-italic text-sm leading-relaxed text-secondary-foreground/80 sm:text-base">
+            <address className="not-italic text-sm leading-relaxed text-secondary-foreground/90 sm:text-base">
               {siteConfig.address.streetAddress}
               <br />
               {siteConfig.address.addressLocality}
               <br />
               {siteConfig.address.addressRegion}, {siteConfig.address.postalCode}
             </address>
-            <ul className="mt-6 flex flex-wrap gap-5 text-sm font-medium text-secondary-foreground/75">
+            <ul className="mt-6 flex flex-wrap gap-5 text-sm font-medium text-secondary-foreground/85">
               <li>
-                <Link href="/" className="inline-flex min-h-[44px] items-center hover:text-secondary-foreground">
+                <Link href="/" className="inline-flex min-h-[44px] items-center hover:text-white">
                   Beranda
                 </Link>
               </li>
               <li>
-                <Link href="/#layanan" className="inline-flex min-h-[44px] items-center hover:text-secondary-foreground">
+                <Link href="/#layanan" className="inline-flex min-h-[44px] items-center hover:text-white">
                   Layanan
                 </Link>
               </li>
               <li>
-                <Link href="/produk" className="inline-flex min-h-[44px] items-center hover:text-secondary-foreground">
+                <Link href="/produk" className="inline-flex min-h-[44px] items-center hover:text-white">
                   Produk
                 </Link>
               </li>
               <li>
-                <Link href="/kontak" className="inline-flex min-h-[44px] items-center hover:text-secondary-foreground">
+                <Link href="/kontak" className="inline-flex min-h-[44px] items-center hover:text-white">
                   Kontak
                 </Link>
               </li>
@@ -102,10 +102,10 @@ const Footer = () => {
           </div>
 
           <div className="min-w-0 sm:col-span-2 lg:col-span-1">
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-secondary-foreground/60">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-secondary-foreground/75">
               Peta Lokasi
             </h2>
-            <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-secondary-foreground/15">
+            <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-secondary-foreground/20">
               <iframe
                 className="h-full w-full"
                 title="Peta lokasi Wreck It Project"
@@ -117,8 +117,8 @@ const Footer = () => {
           </div>
         </div>
 
-        <p className="border-t border-secondary-foreground/15 pt-6 text-center text-xs text-secondary-foreground/60">
-          Copyright © Wreck It Project. All rights reserved.
+        <p className="border-t border-secondary-foreground/15 pt-6 text-center text-xs text-secondary-foreground/75">
+          Copyright © {siteConfig.name}. All rights reserved.
         </p>
       </div>
     </footer>

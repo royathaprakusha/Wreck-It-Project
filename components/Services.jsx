@@ -132,10 +132,11 @@ const Services = () => {
                     id={panelId}
                     role="region"
                     aria-labelledby={buttonId}
+                    aria-hidden={!isOpen}
                     className={`grid transition-[grid-template-rows,opacity] duration-300 ease-premium ${
                       isOpen
                         ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0"
+                        : "invisible grid-rows-[0fr] opacity-0"
                     }`}
                   >
                     <div className="overflow-hidden">
@@ -153,7 +154,8 @@ const Services = () => {
                             )}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-foreground underline underline-offset-4 transition-colors hover:text-primary"
+                            tabIndex={isOpen ? 0 : -1}
+                            className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-foreground underline underline-offset-4 transition-colors hover:text-primary"
                           >
                             <span>Konsultasi layanan ini</span>
                             <ArrowRight size={14} aria-hidden="true" />

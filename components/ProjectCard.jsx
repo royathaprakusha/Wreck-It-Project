@@ -11,7 +11,7 @@ const ProjectCard = ({ project }) => {
         aria-label={`Lihat detail ${project.name}`}
         className="block focus-visible:outline-none"
       >
-        <div className="relative aspect-[16/11] w-full overflow-hidden rounded-xl border border-border bg-muted/45 transition-[border-color,transform] duration-300 ease-premium group-hover:border-primary/45 md:group-hover:-translate-y-0.5 group-focus-visible:ring-2 group-focus-visible:ring-primary">
+        <div className="relative aspect-[16/11] w-full overflow-hidden rounded-xl border border-border bg-muted/45 ring-1 ring-inset ring-black/5 transition-[border-color,transform] duration-300 ease-premium group-hover:border-primary/45 dark:ring-white/5 md:group-hover:-translate-y-0.5 group-focus-visible:ring-2 group-focus-visible:ring-primary">
           <div className="relative h-full w-full p-5 transition-transform duration-500 ease-premium group-hover:scale-[1.03] sm:p-7">
             <Image
               src={project.image}
