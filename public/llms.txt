@@ -11,6 +11,8 @@
 ## Katalog Produk
 - [Panel ATS](/produk/panel-ats): Saklar transfer otomatis antara sumber listrik utama dan genset.
 - [Panel Pompa](/produk/panel-pompa): Panel kontrol motor pompa listrik 1 phase dan 3 phase.
+- [Panel Kapasitor Bank 6 Step](/produk/panel-kapasitor-bank-6-step): Panel perbaikan faktor daya (cos phi) 6 tahap.
+- [Panel Kapasitor Bank 12 Step](/produk/panel-kapasitor-bank-12-step): Panel perbaikan faktor daya (cos phi) 12 tahap.
 - [Smart Home](/produk/smart-home): Sistem kontrol peralatan listrik dan pencahayaan terpusat.
 - [Penangkal Petir Elektro Statis](/produk/penangkal-petir): Sistem proteksi petir elektrostatik.
 - [Panel LVMDP & SDP](/produk/panel-lvmdp-sdp): Panel distribusi utama dan sub-distribusi tegangan rendah.
@@ -21,6 +23,7 @@
 - [Kontak](/kontak): Formulir konsultasi, alamat kantor, telepon, WhatsApp, dan email.
 
 ## Kontak Resmi
-- Alamat: Sendangguwo RT 10/01, Kec. Tembalang, Kota Semarang, Jawa Tengah 52304
+- Alamat: Klesem RT 02/09, Desa Boja, Kec. Boja, Kabupaten Kendal, Jawa Tengah 51381
+- Peta: https://maps.app.goo.gl/kVwAB1hWUeaADFpv8
 - Telepon / WhatsApp: +62 888-0390-5669
-- Email: info@circleengineering.com
+- Email: wreckitproject77@gmail.com

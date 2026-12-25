@@ -70,7 +70,7 @@ const Hero = () => {
           </div>
 
           <p className="mt-5 text-xs font-medium tracking-wide text-white/80 sm:text-sm">
-            Berdiri sejak 4 Juli 2020 · Tembalang, Semarang ·{" "}
+            Berdiri sejak 4 Juli 2020 · Boja, Kendal ·{" "}
             <a
               href={`tel:${siteConfig.phoneRaw}`}
               className="underline decoration-white/50 underline-offset-4 transition-colors hover:text-white"

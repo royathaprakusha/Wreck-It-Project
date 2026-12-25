@@ -16,23 +16,28 @@ export const siteConfig = {
   phoneRaw: "+6288803905669",
   whatsappNumber: "6288803905669",
   whatsappUrl: "https://wa.me/6288803905669",
-  email: "info@circleengineering.com",
+  email: "wreckitproject77@gmail.com",
   foundingDate: "2020-07-04",
   // TO CONFIRM: isi dengan format Schema.org, mis. "Mo-Sa 08:00-17:00"
   openingHours: "[JAM_OPERASIONAL]",
   address: {
-    streetAddress: "Sendangguwo RT 10/01, Kec. Tembalang",
-    addressLocality: "Kota Semarang",
+    streetAddress: "Klesem RT 02/09, Desa Boja, Kec. Boja",
+    addressLocality: "Kabupaten Kendal",
     addressRegion: "Jawa Tengah",
-    postalCode: "52304",
+    postalCode: "51381",
     addressCountry: "ID",
   },
-  areaServed: ["Semarang", "Jawa Tengah", "Indonesia"],
+  geo: {
+    latitude: -7.099223,
+    longitude: 110.285359,
+  },
+  areaServed: ["Kendal", "Semarang", "Jawa Tengah", "Indonesia"],
   // TO CONFIRM: sediakan gambar Open Graph khusus 1200x630 (WebP/JPEG)
   ogImage: "/hero/hero.jpg",
   logo: "/wreck-it-logo.png",
+  mapsUrl: "https://maps.app.goo.gl/kVwAB1hWUeaADFpv8",
   mapsEmbedUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.978146928554!2d110.4578907!3d-7.0118528!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708d8d67d2f851%3A0x8ecb685a7256f336!2sCircle%20Engineering!5e0!3m2!1sen!2sid!4v1714222815512!5m2!1sen!2sid",
+    "https://maps.google.com/maps?q=-7.099223,110.285359&hl=id&z=16&output=embed",
   workflowSteps: [
     {
       step: "01",
@@ -64,7 +69,7 @@ export const siteConfig = {
       id: "area-layanan",
       question: "Di mana saja area layanan Wreck It Project?",
       answer:
-        "Kantor kami berada di Tembalang, Kota Semarang. Kami melayani pekerjaan di Semarang, Jawa Tengah, serta kerja sama proyek perusahaan dan instansi di Indonesia.",
+        "Kantor kami berada di Boja, Kabupaten Kendal. Kami melayani pekerjaan di Kendal, Semarang, Jawa Tengah, serta kerja sama proyek perusahaan dan instansi di Indonesia.",
     },
     {
       id: "cara-konsultasi",
@@ -77,12 +82,6 @@ export const siteConfig = {
       question: "Apakah melayani rumah tangga sekaligus gedung dan pabrik?",
       answer:
         "Ya. Kami menangani instalasi dan perbaikan untuk rumah tangga, perkantoran, pabrik, sistem transmisi, distribusi, hingga fasilitas swasta.",
-    },
-    {
-      id: "garansi",
-      question: "Bagaimana ketentuan garansi produk dan pengerjaan?",
-      answer:
-        "Sesuai misi perusahaan, produk yang kami sediakan disertai garansi dan layanan purna jual. Rincian durasi serta cakupan garansi dikonfirmasi pada dokumen penawaran ([DETAIL_GARANSI]).",
     },
   ],
   // TO CONFIRM: isi dengan kutipan testimoni resmi dari klien ([TESTIMONI_LIST]).

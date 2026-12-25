@@ -12,7 +12,7 @@ const Logo = () => {
         src="/wreck-it-header-logo.png"
         alt="Wreck It Project"
         width={260}
-        height={51}
+        height={55}
         className="h-7 w-auto max-w-[175px] object-contain sm:h-10 sm:max-w-none lg:h-12"
         priority
       />

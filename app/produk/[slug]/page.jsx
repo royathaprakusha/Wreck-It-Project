@@ -26,24 +26,38 @@ export function generateMetadata({ params }) {
     };
   }
 
+  const fullTitle = `${product.name} | ${siteConfig.name}`;
   const description = product.description.trim().slice(0, 155);
 
   return {
-    title: product.name,
+    title: {
+      absolute: fullTitle,
+    },
     description,
     alternates: {
       canonical: `/produk/${product.id}`,
     },
     openGraph: {
-      title: `${product.name} | ${siteConfig.name}`,
+      type: "website",
+      locale: siteConfig.locale,
+      siteName: siteConfig.name,
+      title: fullTitle,
       description,
       url: `/produk/${product.id}`,
       images: [
         {
           url: product.image,
-          alt: product.name,
+          width: 1200,
+          height: 630,
+          alt: `${product.name} — ${product.category}`,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [product.image],
     },
   };
 }
@@ -151,6 +165,32 @@ const ProductDetail = ({ params }) => {
             </div>
           </div>
         </article>
+
+        {product.gallery && product.gallery.length > 1 && (
+          <div className="mt-12 border-t border-border pt-10">
+            <h2 className="mb-6 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+              Dokumentasi Foto
+            </h2>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {product.gallery.map((src, idx) => (
+                <div
+                  key={src}
+                  className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-muted/45"
+                >
+                  <Image
+                    src={src}
+                    alt={`${product.name} — foto dokumentasi ${idx + 1}`}
+                    fill
+                    loading="eager"
+                    decoding="async"
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+                    className="object-contain p-4"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="mt-16 border-t border-border pt-12 sm:mt-20 sm:pt-14">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">

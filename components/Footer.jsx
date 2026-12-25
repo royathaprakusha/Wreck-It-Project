@@ -114,6 +114,15 @@ const Footer = () => {
                 loading="lazy"
               />
             </div>
+            <a
+              href={siteConfig.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#5eead4] underline decoration-[#5eead4]/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+            >
+              <span>Buka di Google Maps</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
           </div>
         </div>
 

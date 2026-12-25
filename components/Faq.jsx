@@ -32,7 +32,7 @@ const Faq = () => {
               Pertanyaan Umum
             </h2>
             <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Informasi singkat mengenai area layanan, jadwal survei, jenis proyek, dan garansi pengerjaan.
+              Informasi singkat mengenai area layanan, jadwal survei, dan jenis proyek yang kami tangani.
             </p>
           </Reveal>
 
