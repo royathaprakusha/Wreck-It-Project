@@ -5,7 +5,6 @@ import Link from "next/link";
 import Logo from "./Logo";
 import Nav from "./Nav";
 import MobileNav from "./MobileNav";
-import ThemeToggler from "./ThemeToggler";
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -38,8 +37,6 @@ const Header = () => {
             >
               <span>Konsultasi</span>
             </Link>
-
-            <ThemeToggler />
 
             <div className="lg:hidden">
               <MobileNav />
