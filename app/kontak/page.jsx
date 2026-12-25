@@ -1,13 +1,38 @@
 import Form from "../../components/Form";
-import { MailIcon, HomeIcon, PhoneCall } from "lucide-react";
+import { MailIcon, HomeIcon, PhoneCall, Clock } from "lucide-react";
 import { siteConfig, getContactPageJsonLd } from "../../lib/seo";
+
+const kontakTitle = `Kontak & Konsultasi Proyek Listrik | ${siteConfig.name}`;
+const kontakDescription =
+  "Hubungi Wreck It Project di Boja, Kendal untuk konsultasi instalasi listrik, tambah daya, perbaikan, dan panel di Kendal serta Semarang.";
 
 export const metadata = {
   title: "Kontak & Konsultasi Proyek Listrik",
-  description:
-    "Hubungi Wreck It Project di Semarang untuk konsultasi instalasi listrik baru, tambah daya, perbaikan korsleting, atau pengadaan panel ATS dan LVMDP.",
+  description: kontakDescription,
   alternates: {
     canonical: "/kontak",
+  },
+  openGraph: {
+    type: "website",
+    locale: siteConfig.locale,
+    siteName: siteConfig.name,
+    title: kontakTitle,
+    description: kontakDescription,
+    url: "/kontak",
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Tim teknisi Wreck It Project melayani Kendal dan Semarang",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: kontakTitle,
+    description: kontakDescription,
+    images: [siteConfig.ogImage],
   },
 };
 
@@ -28,6 +53,11 @@ const contactItems = [
     label: "Telepon / WhatsApp",
     text: siteConfig.phone,
     href: `tel:${siteConfig.phoneRaw}`,
+  },
+  {
+    icon: Clock,
+    label: "Jam Operasional",
+    text: siteConfig.openingHoursDisplay,
   },
 ];
 

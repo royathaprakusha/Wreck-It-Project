@@ -77,6 +77,10 @@ const Footer = () => {
               <br />
               {siteConfig.address.addressRegion}, {siteConfig.address.postalCode}
             </address>
+            <p className="mt-4 text-sm text-secondary-foreground/85">
+              <span className="block text-xs text-secondary-foreground/75">Jam Operasional</span>
+              {siteConfig.openingHoursDisplay}
+            </p>
             <ul className="mt-6 flex flex-wrap gap-5 text-sm font-medium text-secondary-foreground/85">
               <li>
                 <Link href="/" className="inline-flex min-h-[44px] items-center hover:text-white">

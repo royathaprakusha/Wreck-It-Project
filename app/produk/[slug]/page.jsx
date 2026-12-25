@@ -5,11 +5,19 @@ import { notFound } from "next/navigation";
 import projectData from "../../../lib/data";
 import ProjectCard from "../../../components/ProjectCard";
 import {
-  getProductJsonLd,
   getBreadcrumbJsonLd,
   buildWhatsAppUrl,
   siteConfig,
 } from "../../../lib/seo";
+
+function truncateDescription(text, maxLength = 155) {
+  const normalized = text.replace(/\s+/g, " ").trim();
+  if (normalized.length <= maxLength) return normalized;
+  const sliced = normalized.slice(0, maxLength);
+  const lastSpace = sliced.lastIndexOf(" ");
+  const cut = lastSpace > 0 ? sliced.slice(0, lastSpace) : sliced;
+  return cut.replace(/[.,;:\s]+$/, "");
+}
 
 export function generateStaticParams() {
   return projectData.map((product) => ({
@@ -27,7 +35,7 @@ export function generateMetadata({ params }) {
   }
 
   const fullTitle = `${product.name} | ${siteConfig.name}`;
-  const description = product.description.trim().slice(0, 155);
+  const description = truncateDescription(product.description, 155);
 
   return {
     title: {
@@ -73,7 +81,6 @@ const ProductDetail = ({ params }) => {
     .filter((item) => item.id !== product.id)
     .slice(0, 3);
 
-  const productJsonLd = getProductJsonLd(product);
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: "Beranda", path: "/" },
     { name: "Produk", path: "/produk" },
@@ -86,12 +93,6 @@ const ProductDetail = ({ params }) => {
 
   return (
     <section className="py-10 sm:py-14 lg:py-20">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productJsonLd),
-        }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -8,9 +8,9 @@ export const siteConfig = {
   legalName: "Wreck It Project",
   tagline: "Presisi elektrikal untuk keandalan jangka panjang.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://wreckitproject.my.id").replace(/\/+$/, ""),
-  title: "Wreck It Project — Jasa Instalasi, Perbaikan & Panel Listrik Semarang",
+  title: "Jasa Instalasi & Panel Listrik Semarang | Wreck It Project",
   description:
-    "Jasa instalasi listrik baru, tambah daya, perbaikan korsleting, inspeksi panel ATS/LVMDP, smart home, dan penangkal petir di Semarang dan Jawa Tengah sejak 2020.",
+    "Jasa instalasi listrik, tambah daya, perbaikan gangguan arus, dan panel ATS/LVMDP di Kendal, Semarang, serta Jawa Tengah. Berdiri sejak 2020.",
   locale: "id_ID",
   phone: "+62 888-0390-5669",
   phoneRaw: "+6288803905669",
@@ -18,8 +18,8 @@ export const siteConfig = {
   whatsappUrl: "https://wa.me/6288803905669",
   email: "wreckitproject77@gmail.com",
   foundingDate: "2020-07-04",
-  // TO CONFIRM: isi dengan format Schema.org, mis. "Mo-Sa 08:00-17:00"
-  openingHours: "[JAM_OPERASIONAL]",
+  openingHours: "Mo-Su 08:00-22:00",
+  openingHoursDisplay: "Buka setiap hari, 08.00-22.00 WIB",
   address: {
     streetAddress: "Klesem RT 02/09, Desa Boja, Kec. Boja",
     addressLocality: "Kabupaten Kendal",

@@ -2,7 +2,7 @@ import projectData from "../lib/data";
 import { siteConfig } from "../lib/seo";
 
 export default function sitemap() {
-  const lastModified = new Date("2026-12-12");
+  const lastModified = new Date("2026-12-25");
 
   const staticRoutes = [
     { url: siteConfig.url, lastModified },

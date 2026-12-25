@@ -1,6 +1,6 @@
 # Wreck It Project
 
-> Perusahaan mekanikal dan elektrikal di Semarang, Jawa Tengah, berdiri sejak 4 Juli 2020. Melayani instalasi, perbaikan, perawatan listrik, serta pengadaan panel untuk rumah tangga, perkantoran, pabrik, transmisi, dan distribusi.
+> Perusahaan mekanikal dan elektrikal berbasis di Boja, Kabupaten Kendal, Jawa Tengah, berdiri sejak 4 Juli 2020. Melayani instalasi, perbaikan, perawatan listrik, serta pengadaan panel di Kendal, Semarang, dan Jawa Tengah untuk rumah tangga, perkantoran, pabrik, transmisi, dan distribusi.
 
 ## Layanan Utama
 - Pemasangan Instalasi Listrik Baru
@@ -27,3 +27,4 @@
 - Peta: https://maps.app.goo.gl/kVwAB1hWUeaADFpv8
 - Telepon / WhatsApp: +62 888-0390-5669
 - Email: wreckitproject77@gmail.com
+- Jam Operasional: Buka setiap hari, 08.00-22.00 WIB
