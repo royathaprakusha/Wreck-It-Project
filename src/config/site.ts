@@ -7,7 +7,7 @@ export const siteConfig = {
   name: "Wreck It Project",
   legalName: "Wreck It Project",
   tagline: "Presisi elektrikal untuk keandalan jangka panjang.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://wreckitproject.com").replace(/\/+$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://wreckitproject.my.id").replace(/\/+$/, ""),
   title: "Wreck It Project — Jasa Instalasi, Perbaikan & Panel Listrik Semarang",
   description:
     "Jasa instalasi listrik baru, tambah daya, perbaikan korsleting, inspeksi panel ATS/LVMDP, smart home, dan penangkal petir di Semarang dan Jawa Tengah sejak 2020.",
