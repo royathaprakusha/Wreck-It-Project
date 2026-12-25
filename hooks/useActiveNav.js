@@ -7,6 +7,7 @@ export const navLinks = [
   { path: "/", name: "Beranda" },
   { path: "/#layanan", name: "Layanan" },
   { path: "/produk", name: "Produk" },
+  { path: "/artikel", name: "Artikel" },
   { path: "/kontak", name: "Kontak" },
 ];
 

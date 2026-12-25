@@ -83,6 +83,36 @@ export const siteConfig = {
       answer:
         "Ya. Kami menangani instalasi dan perbaikan untuk rumah tangga, perkantoran, pabrik, sistem transmisi, distribusi, hingga fasilitas swasta.",
     },
+    {
+      id: "layanan-me",
+      question: "Layanan mekanikal dan elektrikal apa saja yang ditangani?",
+      answer:
+        "Sebagai kontraktor mekanikal elektrikal, kami melayani pemasangan instalasi listrik baru, pengurusan pasang baru dan tambah daya listrik, perbaikan instalasi listrik dan korsleting, serta inspeksi dan perawatan instalasi listrik pabrik maupun gedung.",
+    },
+    {
+      id: "produk-panel",
+      question: "Panel listrik apa saja yang tersedia di Wreck It Project?",
+      answer:
+        "Katalog produk kami mencakup Panel ATS, Panel Pompa (1 phase dan 3 phase), Panel Kapasitor Bank 6 Step, Panel Kapasitor Bank 12 Step, Panel LVMDP & SDP, sistem Smart Home, serta Penangkal Petir Elektro Statis.",
+    },
+    {
+      id: "tambah-daya",
+      question: "Apakah membantu pengurusan pasang baru dan tambah daya listrik?",
+      answer:
+        "Ya. Kami mendampingi mulai dari konsultasi kebutuhan kapasitas daya, pengajuan administrasi pasang baru atau tambah daya, hingga evaluasi dan penyesuaian panel distribusi serta pengaman arus di lokasi.",
+    },
+    {
+      id: "inspeksi-berkala",
+      question: "Kapan instalasi listrik rumah atau pabrik perlu diinspeksi ulang?",
+      answer:
+        "Sebaiknya segera lakukan pemeriksaan bila MCB sering trip, lampu berkedip saat beban besar menyala, tercium bau hangat di sekitar panel atau stop kontak, atau setelah ada penambahan beban baru tanpa penyesuaian jaringan.",
+    },
+    {
+      id: "jam-operasional",
+      question: "Kapan jam operasional layanan Wreck It Project?",
+      answer:
+        "Wreck It Project beroperasi setiap hari pukul 08.00 sampai 22.00 WIB. Anda dapat menghubungi telepon/WhatsApp +62 888-0390-5669 atau email wreckitproject77@gmail.com.",
+    },
   ],
   // TO CONFIRM: isi dengan kutipan testimoni resmi dari klien ([TESTIMONI_LIST]).
   testimonials: [] as Array<{ quote: string; author: string; role?: string }>,

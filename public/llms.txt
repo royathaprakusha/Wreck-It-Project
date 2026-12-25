@@ -18,10 +18,19 @@
 - [Penangkal Petir Elektro Statis](/produk/penangkal-petir): Sistem proteksi petir elektrostatik.
 - [Panel LVMDP & SDP](/produk/panel-lvmdp-sdp): Panel distribusi utama dan sub-distribusi tegangan rendah.
 
+## Artikel & Panduan Teknis
+- [Semua Artikel](/artikel): Kumpulan panduan mekanikal, elektrikal, panel listrik, dan perawatan instalasi.
+- [Cara Kerja Panel ATS PLN ke Genset](/artikel/cara-kerja-panel-ats-pln-genset): Panduan alur perpindahan otomatis sumber listrik dan perawatan panel ATS.
+- [Perbedaan Panel LVMDP dan SDP](/artikel/perbedaan-panel-lvmdp-dan-sdp): Penjelasan peran LVMDP dan SDP pada sistem distribusi tegangan rendah.
+- [Panel Kapasitor Bank 6 Step vs 12 Step](/artikel/kapan-butuh-kapasitor-bank-6-vs-12-step): Perbandingan konfigurasi kapasitor bank untuk beban induktif.
+- [Tanda Instalasi Listrik Perlu Inspeksi Ulang](/artikel/tanda-instalasi-listrik-perlu-inspeksi): Gejala awal gangguan listrik dan checklist inspeksi berkala.
+- [Panduan Memilih Kontraktor Mekanikal Elektrikal](/artikel/memilih-kontraktor-mekanikal-elektrikal): Kriteria evaluasi kontraktor mekanikal elektrikal untuk gedung dan pabrik.
+
 ## Halaman Penting
 - [Beranda](/): Profil perusahaan, layanan, alur kerja, produk, FAQ, dan konsultasi.
 - [Layanan](/layanan): Daftar layanan mekanikal dan elektrikal.
 - [Katalog Produk](/produk): Daftar lengkap panel, smart home, dan penangkal petir.
+- [Artikel](/artikel): Panduan teknis mekanikal, elektrikal, dan panel listrik.
 - [Kontak](/kontak): Formulir konsultasi, alamat kantor, telepon, WhatsApp, dan email.
 
 ## Kontak Resmi

@@ -88,13 +88,18 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/#layanan" className="inline-flex min-h-[44px] items-center hover:text-white">
+                <Link href="/layanan" className="inline-flex min-h-[44px] items-center hover:text-white">
                   Layanan
                 </Link>
               </li>
               <li>
                 <Link href="/produk" className="inline-flex min-h-[44px] items-center hover:text-white">
                   Produk
+                </Link>
+              </li>
+              <li>
+                <Link href="/artikel" className="inline-flex min-h-[44px] items-center hover:text-white">
+                  Artikel
                 </Link>
               </li>
               <li>

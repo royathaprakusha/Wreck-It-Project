@@ -1,5 +1,6 @@
 import projectData from "../lib/data";
 import servicesData from "../lib/services";
+import articlesData from "../lib/articles";
 import { siteConfig } from "../lib/seo";
 
 export default function sitemap() {
@@ -9,6 +10,7 @@ export default function sitemap() {
     { url: siteConfig.url, lastModified },
     { url: `${siteConfig.url}/layanan`, lastModified },
     { url: `${siteConfig.url}/produk`, lastModified },
+    { url: `${siteConfig.url}/artikel`, lastModified },
     { url: `${siteConfig.url}/kontak`, lastModified },
   ];
 
@@ -22,5 +24,10 @@ export default function sitemap() {
     lastModified,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...productRoutes];
+  const articleRoutes = articlesData.map((article) => ({
+    url: `${siteConfig.url}/artikel/${article.id}`,
+    lastModified: new Date(article.updatedAt || article.publishedAt),
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...productRoutes, ...articleRoutes];
 }

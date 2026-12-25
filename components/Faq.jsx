@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Plus, Minus } from "lucide-react";
 import { siteConfig, getFaqJsonLd } from "../lib/seo";
 import { Reveal } from "./Reveal";
 
@@ -32,8 +33,19 @@ const Faq = () => {
               Pertanyaan Umum
             </h2>
             <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Informasi singkat mengenai area layanan, jadwal survei, dan jenis proyek yang kami tangani.
+              Informasi seputar area layanan, konsultasi, panel listrik, dan jenis proyek mekanikal-elektrikal yang kami tangani.
             </p>
+            <Link
+              href="/artikel"
+              className="group mt-6 inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary transition-colors hover:text-foreground"
+            >
+              <span>Baca panduan &amp; artikel teknis</span>
+              <ArrowRight
+                size={15}
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </Link>
           </Reveal>
 
           <div className="divide-y divide-border border-y border-border">
