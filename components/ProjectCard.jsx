@@ -17,7 +17,7 @@ const ProjectCard = ({ project }) => {
               src={project.image}
               width={720}
               height={540}
-              loading="eager"
+              loading="lazy"
               decoding="async"
               sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
               alt={`${project.name} — ${project.category}`}

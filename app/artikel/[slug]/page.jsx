@@ -14,6 +14,7 @@ import articlesData from "../../../lib/articles";
 import servicesData from "../../../lib/services";
 import projectData from "../../../lib/data";
 import ProjectCard from "../../../components/ProjectCard";
+import DocumentationGallery from "../../../components/DocumentationGallery";
 import {
   siteConfig,
   getArticleJsonLd,
@@ -280,6 +281,13 @@ const ArticleDetailPage = ({ params }) => {
             </div>
           </div>
         </article>
+
+        {article.documentation && article.documentation.length > 0 && (
+          <DocumentationGallery
+            items={article.documentation}
+            heading="Dokumentasi Pengerjaan"
+          />
+        )}
 
         {relatedServices.length > 0 && (
           <div className="mt-16 border-t border-border pt-12 sm:mt-20 sm:pt-14">

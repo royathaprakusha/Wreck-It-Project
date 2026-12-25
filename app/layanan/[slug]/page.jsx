@@ -13,6 +13,7 @@ import {
 import servicesData from "../../../lib/services";
 import projectData from "../../../lib/data";
 import ProjectCard from "../../../components/ProjectCard";
+import DocumentationGallery from "../../../components/DocumentationGallery";
 import {
   siteConfig,
   getServiceJsonLd,
@@ -230,6 +231,13 @@ const ServiceDetailPage = ({ params }) => {
             </div>
           </div>
         </div>
+
+        {service.documentation && service.documentation.length > 0 && (
+          <DocumentationGallery
+            items={service.documentation}
+            heading="Dokumentasi Pengerjaan"
+          />
+        )}
 
         {relatedProducts.length > 0 && (
           <div className="mt-16 border-t border-border pt-12 sm:mt-20 sm:pt-14">

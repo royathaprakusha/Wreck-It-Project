@@ -286,7 +286,7 @@ const ProductDetail = ({ params }) => {
                     src={src}
                     alt={`${product.name} — foto dokumentasi ${idx + 1}`}
                     fill
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
                     className="object-contain p-4"

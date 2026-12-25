@@ -79,7 +79,7 @@ const Reviews = () => {
                           src={image}
                           width={180}
                           height={96}
-                          loading="eager"
+                          loading="lazy"
                           decoding="async"
                           sizes="(min-width: 1024px) 18vw, (min-width: 640px) 26vw, 40vw"
                           alt={`Logo ${name}`}
