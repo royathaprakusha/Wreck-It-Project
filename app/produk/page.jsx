@@ -23,7 +23,7 @@ const ProdukPage = () => {
             Produk Kami
           </h1>
           <p className="text-muted-foreground">
-            Panel distribusi, kontrol pompa, smart home, dan sistem penangkal petir untuk hunian maupun industri. Butuh rekomendasi sesuai beban daya?{" "}
+            Pilihan panel listrik Semarang, Kendal, dan Jawa Tengah — mulai dari distribusi daya, kontrol pompa, smart home, hingga penangkal petir. Butuh rekomendasi sesuai beban daya?{" "}
             <Link
               href="/kontak"
               className="font-medium text-primary underline underline-offset-4 transition-colors hover:text-foreground"

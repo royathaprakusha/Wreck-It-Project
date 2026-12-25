@@ -21,18 +21,6 @@ export const metadata = {
     template: "%s | Wreck It Project",
   },
   description: siteConfig.description,
-  keywords: [
-    "jasa instalasi listrik semarang",
-    "jasa perbaikan listrik semarang",
-    "kontraktor listrik semarang",
-    "panel ats semarang",
-    "panel lvmdp sdp",
-    "panel pompa",
-    "penangkal petir elektrostatis semarang",
-    "instalasi smart home semarang",
-    "tambah daya listrik semarang",
-    "wreck it project",
-  ],
   alternates: {
     canonical: "/",
   },

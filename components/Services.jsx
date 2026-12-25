@@ -12,7 +12,7 @@ const servicesData = [
     icon: ClipboardPlus,
     title: "Pemasangan Instalasi Listrik Baru",
     description:
-      "Perencanaan dan pemasangan jaringan listrik terstandar untuk bangunan rumah tangga, perkantoran, maupun area industri dengan perhitungan beban yang presisi.",
+      "Jasa instalasi listrik Semarang dan Kendal untuk bangunan rumah tangga, perkantoran, maupun area industri dengan perencanaan beban yang presisi.",
     specs: "Panel & Distribusi · Rumah & Industri · Standar SNI",
   },
   {
@@ -20,7 +20,7 @@ const servicesData = [
     icon: Lightbulb,
     title: "Pengurusan Pasang Baru & Tambah Daya Listrik",
     description:
-      "Pendampingan menyeluruh mulai dari pengajuan administrasi hingga penyesuaian panel dan proteksi untuk kebutuhan peningkatan kapasitas daya listrik.",
+      "Pendampingan menyeluruh mulai dari pengajuan administrasi hingga penyesuaian panel untuk kebutuhan pasang listrik baru Kendal maupun tambah daya listrik Semarang.",
     specs: "Kapasitas Daya · LVMDP & SDP · Transmisi",
   },
   {
@@ -28,7 +28,7 @@ const servicesData = [
     icon: Settings,
     title: "Perbaikan Instalasi Listrik",
     description:
-      "Penelusuran gangguan arus, korsleting, dan ketidakseimbangan fasa oleh teknisi berpengalaman untuk mengembalikan keandalan operasional Anda.",
+      "Jasa perbaikan listrik Semarang dan Kendal, termasuk penelusuran gangguan arus, perbaikan korsleting listrik Semarang, serta ketidakseimbangan fasa untuk memulihkan keandalan operasional.",
     specs: "Troubleshooting · Proteksi Arus · Respons Cepat",
   },
   {
@@ -36,7 +36,7 @@ const servicesData = [
     icon: Wrench,
     title: "Inspeksi & Perawatan Instalasi Listrik",
     description:
-      "Audit berkala panel ATS, pompa, dan sistem grounding penangkal petir guna mencegah kerusakan dini serta menjaga keselamatan aset.",
+      "Layanan perawatan instalasi listrik pabrik, perkantoran, audit berkala panel ATS dan pompa, serta pengecekan sistem grounding penangkal petir.",
     specs: "Preventive Audit · Panel ATS · Grounding System",
   },
 ];

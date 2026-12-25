@@ -1,12 +1,14 @@
 import { siteConfig } from "../../lib/seo";
 
-const produkTitle = `Katalog Produk Panel, Smart Home & Penangkal Petir | ${siteConfig.name}`;
+const produkTitle = `Panel Listrik Semarang & Katalog | ${siteConfig.name}`;
 const produkDescription =
-  "Lihat katalog produk Wreck It Project: Panel ATS, Panel Pompa, Kapasitor Bank, Panel LVMDP & SDP, Smart Home, dan Penangkal Petir untuk Kendal dan Semarang.";
+  "Katalog panel listrik Semarang dan Kendal: Panel ATS, Panel Pompa, Kapasitor Bank, LVMDP & SDP, Smart Home, dan Penangkal Petir.";
 const produkImage = "/product/panel2.jpg";
 
 export const metadata = {
-  title: "Katalog Produk Panel, Smart Home & Penangkal Petir",
+  title: {
+    absolute: produkTitle,
+  },
   description: produkDescription,
   alternates: {
     canonical: "/produk",
@@ -23,7 +25,7 @@ export const metadata = {
         url: produkImage,
         width: 1200,
         height: 630,
-        alt: "Katalog panel dan produk elektrikal Wreck It Project",
+        alt: "Katalog panel listrik Semarang Wreck It Project",
       },
     ],
   },

@@ -10,7 +10,7 @@ export const siteConfig = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://wreckitproject.my.id").replace(/\/+$/, ""),
   title: "Jasa Instalasi & Panel Listrik Semarang | Wreck It Project",
   description:
-    "Jasa instalasi listrik, tambah daya, perbaikan gangguan arus, dan panel ATS/LVMDP di Kendal, Semarang, serta Jawa Tengah. Berdiri sejak 2020.",
+    "Jasa instalasi dan perbaikan listrik di Kendal dan Semarang, plus panel ATS & LVMDP. Kontraktor listrik Wreck It Project sejak 2020.",
   locale: "id_ID",
   phone: "+62 888-0390-5669",
   phoneRaw: "+6288803905669",

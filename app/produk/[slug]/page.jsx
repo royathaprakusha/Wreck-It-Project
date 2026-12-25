@@ -34,8 +34,11 @@ export function generateMetadata({ params }) {
     };
   }
 
-  const fullTitle = `${product.name} | ${siteConfig.name}`;
-  const description = truncateDescription(product.description, 155);
+  const fullTitle = product.seoTitle || `${product.name} | ${siteConfig.name}`;
+  const description = truncateDescription(
+    product.seoDescription || product.description,
+    155
+  );
 
   return {
     title: {

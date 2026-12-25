@@ -2,12 +2,14 @@ import Form from "../../components/Form";
 import { MailIcon, HomeIcon, PhoneCall, Clock } from "lucide-react";
 import { siteConfig, getContactPageJsonLd } from "../../lib/seo";
 
-const kontakTitle = `Kontak & Konsultasi Proyek Listrik | ${siteConfig.name}`;
+const kontakTitle = `Konsultasi Instalasi Listrik Semarang | ${siteConfig.name}`;
 const kontakDescription =
-  "Hubungi Wreck It Project di Boja, Kendal untuk konsultasi instalasi listrik, tambah daya, perbaikan, dan panel di Kendal serta Semarang.";
+  "Konsultasi instalasi listrik Semarang dan Kendal bersama Wreck It Project di Boja. Buka setiap hari, 08.00-22.00 WIB via WhatsApp.";
 
 export const metadata = {
-  title: "Kontak & Konsultasi Proyek Listrik",
+  title: {
+    absolute: kontakTitle,
+  },
   description: kontakDescription,
   alternates: {
     canonical: "/kontak",
@@ -77,7 +79,7 @@ const KontakPage = () => {
           <div className="flex flex-col justify-center">
             <h1 className="h1 mb-5 max-w-[13ch]">Mari Bekerja Sama</h1>
             <p className="subtitle mb-8 max-w-[44ch]">
-              Konsultasikan kebutuhan instalasi listrik baru, tambah daya, perbaikan, atau pengadaan panel industri Anda bersama tim teknisi {siteConfig.name}.
+              Hubungi tim teknisi {siteConfig.name} untuk konsultasi instalasi listrik Semarang, Kendal, tambah daya, perbaikan, atau pengadaan panel industri Anda.
             </p>
             <ul className="divide-y divide-border border-y border-border">
               {contactItems.map(({ icon: Icon, label, text, href }) => (
