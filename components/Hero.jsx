@@ -39,7 +39,7 @@ const Hero = () => {
           </h1>
 
           <p className="mx-auto mt-5 max-w-[56ch] text-base leading-relaxed text-white/90 sm:text-lg">
-            Wreck It Project berbasis di Boja, Kendal, melayani instalasi baru, tambah daya, perbaikan gangguan arus, hingga perakitan panel ATS dan LVMDP untuk rumah, perkantoran, dan pabrik di Semarang serta Jawa Tengah.
+            Wreck It Project berbasis di Boja, Kendal — melayani jasa mekanikal dan elektrikal, instalasi listrik baru, tambah daya, perbaikan gangguan arus, serta panel ATS dan LVMDP untuk rumah, kantor, dan pabrik di Semarang, Jawa Tengah, hingga Indonesia.
           </p>
 
           <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">

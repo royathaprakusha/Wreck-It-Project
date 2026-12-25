@@ -46,7 +46,7 @@ const About = () => {
               Mitra Mekanikal dan Elektrikal Sejak 2020
             </h2>
             <p className="max-w-[62ch] text-muted-foreground">
-              Wreck It Project adalah kontraktor listrik di Semarang dan Kendal yang menangani pekerjaan mekanikal serta elektrikal untuk sektor lingkungan, transmisi, distribusi, hingga fasilitas swasta. Berdiri pada 4 Juli 2020 dan berlokasi di Boja, kami juga melayani kebutuhan tukang listrik Boja dan sekitarnya.
+              Wreck It Project adalah kontraktor mekanikal elektrikal dan kontraktor listrik di Semarang serta Kendal yang menangani jasa instalasi mekanikal, transmisi, distribusi, lingkungan, hingga fasilitas swasta di Jawa Tengah dan Indonesia. Berdiri pada 4 Juli 2020 di Boja, kami juga melayani kebutuhan tukang listrik Boja dan sekitarnya.
             </p>
           </Reveal>
 

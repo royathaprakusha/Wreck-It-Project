@@ -4,45 +4,18 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Plus, Minus, Wrench, Settings, ClipboardPlus, Lightbulb } from "lucide-react";
 import { Reveal } from "./Reveal";
+import servicesData from "../lib/services";
 import { buildWhatsAppUrl, siteConfig } from "../lib/seo";
 
-const servicesData = [
-  {
-    id: "instalasi-baru",
-    icon: ClipboardPlus,
-    title: "Pemasangan Instalasi Listrik Baru",
-    description:
-      "Jasa instalasi listrik Semarang dan Kendal untuk bangunan rumah tangga, perkantoran, maupun area industri dengan perencanaan beban yang presisi.",
-    specs: "Panel & Distribusi · Rumah & Industri · Standar SNI",
-  },
-  {
-    id: "pasang-tambah-daya",
-    icon: Lightbulb,
-    title: "Pengurusan Pasang Baru & Tambah Daya Listrik",
-    description:
-      "Pendampingan menyeluruh mulai dari pengajuan administrasi hingga penyesuaian panel untuk kebutuhan pasang listrik baru Kendal maupun tambah daya listrik Semarang.",
-    specs: "Kapasitas Daya · LVMDP & SDP · Transmisi",
-  },
-  {
-    id: "perbaikan-instalasi",
-    icon: Settings,
-    title: "Perbaikan Instalasi Listrik",
-    description:
-      "Jasa perbaikan listrik Semarang dan Kendal, termasuk penelusuran gangguan arus, perbaikan korsleting listrik Semarang, serta ketidakseimbangan fasa untuk memulihkan keandalan operasional.",
-    specs: "Troubleshooting · Proteksi Arus · Respons Cepat",
-  },
-  {
-    id: "inspeksi-perawatan",
-    icon: Wrench,
-    title: "Inspeksi & Perawatan Instalasi Listrik",
-    description:
-      "Layanan perawatan instalasi listrik pabrik, perkantoran, audit berkala panel ATS dan pompa, serta pengecekan sistem grounding penangkal petir.",
-    specs: "Preventive Audit · Panel ATS · Grounding System",
-  },
-];
+const iconMap = {
+  ClipboardPlus,
+  Lightbulb,
+  Settings,
+  Wrench,
+};
 
 const Services = () => {
-  const [openId, setOpenId] = useState("instalasi-baru");
+  const [openId, setOpenId] = useState(servicesData[0]?.id ?? null);
 
   const toggleItem = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -62,24 +35,33 @@ const Services = () => {
               Layanan Instalasi, Perbaikan, dan Perawatan Listrik
             </h2>
             <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Dari jaringan rumah tangga hingga sistem distribusi pabrik dan perkantoran di Semarang serta Jawa Tengah.
+              Jasa mekanikal dan elektrikal dari jaringan rumah tangga hingga sistem distribusi pabrik serta perkantoran di Kendal, Semarang, Jawa Tengah, dan Indonesia.
             </p>
-            <Link
-              href="/kontak"
-              className="group mt-6 inline-flex min-h-[44px] items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary transition-colors duration-300 ease-premium hover:text-foreground"
-            >
-              <span>Jadwalkan Konsultasi Proyek</span>
-              <ArrowRight
-                size={15}
-                aria-hidden="true"
-                className="transition-transform duration-500 ease-premium group-hover:translate-x-1.5"
-              />
-            </Link>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link
+                href="/kontak"
+                className="group inline-flex min-h-[44px] items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary transition-colors duration-300 ease-premium hover:text-foreground"
+              >
+                <span>Jadwalkan Konsultasi Proyek</span>
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform duration-500 ease-premium group-hover:translate-x-1.5"
+                />
+              </Link>
+              <Link
+                href="/layanan"
+                className="inline-flex min-h-[44px] items-center text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+              >
+                Semua Layanan
+              </Link>
+            </div>
           </Reveal>
 
           {/* Right Interactive Vertical Accordion */}
           <div className="divide-y divide-border border-y border-border">
-            {servicesData.map(({ id, icon: Icon, title, description, specs }) => {
+            {servicesData.map(({ id, iconName, title, description, specs }) => {
+              const Icon = iconMap[iconName] || Wrench;
               const isOpen = openId === id;
               const panelId = `service-panel-${id}`;
               const buttonId = `service-btn-${id}`;
@@ -147,7 +129,15 @@ const Services = () => {
                         <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
                           {specs}
                         </p>
-                        <div className="mt-4">
+                        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+                          <Link
+                            href={`/layanan/${id}`}
+                            tabIndex={isOpen ? 0 : -1}
+                            className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-primary underline underline-offset-4 transition-colors hover:text-foreground"
+                          >
+                            <span>Lihat detail layanan</span>
+                            <ArrowRight size={14} aria-hidden="true" />
+                          </Link>
                           <a
                             href={buildWhatsAppUrl(
                               `Halo ${siteConfig.name}, saya ingin berkonsultasi mengenai layanan ${title}.`

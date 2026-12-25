@@ -1,12 +1,13 @@
 # Wreck It Project
 
-> Perusahaan mekanikal dan elektrikal berbasis di Boja, Kabupaten Kendal, Jawa Tengah, berdiri sejak 4 Juli 2020. Melayani instalasi, perbaikan, perawatan listrik, serta pengadaan panel di Kendal, Semarang, dan Jawa Tengah untuk rumah tangga, perkantoran, pabrik, transmisi, dan distribusi.
+> Kontraktor mekanikal elektrikal berbasis di Boja, Kabupaten Kendal, Jawa Tengah, berdiri sejak 4 Juli 2020. Melayani jasa mekanikal Indonesia, jasa instalasi mekanikal dan elektrikal, perbaikan, perawatan listrik, serta pengadaan panel di Kendal, Semarang, Jawa Tengah, dan Indonesia untuk rumah tangga, perkantoran, pabrik, transmisi, dan distribusi.
 
 ## Layanan Utama
-- Pemasangan Instalasi Listrik Baru
-- Pengurusan Pasang Baru & Tambah Daya Listrik
-- Perbaikan Instalasi Listrik
-- Inspeksi & Perawatan Instalasi Listrik
+- [Semua Layanan](/layanan): Ringkasan layanan mekanikal dan elektrikal Wreck It Project.
+- [Pemasangan Instalasi Listrik Baru](/layanan/instalasi-listrik-baru): Jasa instalasi listrik baru di Kendal, Semarang, dan Jawa Tengah.
+- [Pengurusan Pasang Baru & Tambah Daya Listrik](/layanan/pasang-baru-tambah-daya): Pendampingan pasang listrik baru Kendal dan tambah daya listrik Semarang.
+- [Perbaikan Instalasi Listrik](/layanan/perbaikan-instalasi-listrik): Jasa perbaikan listrik, korsleting, dan ketidakseimbangan fasa.
+- [Inspeksi & Perawatan Instalasi Listrik](/layanan/inspeksi-perawatan-listrik): Perawatan instalasi listrik pabrik, panel, dan grounding.
 
 ## Katalog Produk
 - [Panel ATS](/produk/panel-ats): Saklar transfer otomatis antara sumber listrik utama dan genset.
@@ -19,6 +20,7 @@
 
 ## Halaman Penting
 - [Beranda](/): Profil perusahaan, layanan, alur kerja, produk, FAQ, dan konsultasi.
+- [Layanan](/layanan): Daftar layanan mekanikal dan elektrikal.
 - [Katalog Produk](/produk): Daftar lengkap panel, smart home, dan penangkal petir.
 - [Kontak](/kontak): Formulir konsultasi, alamat kantor, telepon, WhatsApp, dan email.
 
