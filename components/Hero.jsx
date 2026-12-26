@@ -16,7 +16,7 @@ const Hero = () => {
     >
       {/* Full-bleed background photography */}
       <Image
-        src="/hero/hero.jpg"
+        src="/hero/hero-baru.jpeg"
         alt="Tim teknisi instalasi listrik Wreck It Project di lokasi proyek"
         fill
         priority

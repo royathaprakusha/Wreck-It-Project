@@ -33,7 +33,7 @@ export const siteConfig = {
   },
   areaServed: ["Kendal", "Semarang", "Jawa Tengah", "Indonesia"],
   // TO CONFIRM: sediakan gambar Open Graph khusus 1200x630 (WebP/JPEG)
-  ogImage: "/hero/hero.jpg",
+  ogImage: "/hero/hero-baru.jpeg",
   logo: "/wreck-it-logo.png",
   mapsUrl: "https://maps.app.goo.gl/kVwAB1hWUeaADFpv8",
   mapsEmbedUrl:
