@@ -5,6 +5,7 @@ import ThemeProvider from "../components/ThemeProvider";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import FloatingSocialBar from "../components/FloatingSocialBar";
+import AnalyticsEvents from "../components/AnalyticsEvents";
 import {
   siteConfig,
   isPreviewDeployment,
@@ -83,6 +84,7 @@ export default function RootLayout({ children }) {
             <Script id="google-analytics" strategy="afterInteractive">
               {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId}');`}
             </Script>
+            <AnalyticsEvents />
           </>
         )}
         <script

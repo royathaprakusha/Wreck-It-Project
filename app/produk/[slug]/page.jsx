@@ -84,9 +84,11 @@ const ProductDetail = ({ params }) => {
     notFound();
   }
 
-  const relatedProducts = projectData
-    .filter((item) => item.id !== product.id)
-    .slice(0, 3);
+  const relatedProducts = product.relatedProductIds?.length
+    ? product.relatedProductIds
+        .map((id) => projectData.find((item) => item.id === id))
+        .filter(Boolean)
+    : projectData.filter((item) => item.id !== product.id).slice(0, 3);
   const relatedServices = servicesData.filter((service) =>
     product.relatedServiceIds?.includes(service.id)
   );
