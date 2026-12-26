@@ -58,9 +58,11 @@ export const metadata = {
     },
   },
   icons: {
-    icon: "/wreck-it-logo.png",
-    shortcut: "/wreck-it-logo.png",
-    apple: "/wreck-it-logo.png",
+    icon: [
+      { url: "/icon.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/icon.png",
+    apple: "/apple-icon.png",
   },
   verification: {
     google: "JJnPlHsHdheBoVTvxJTeBU25MPQPys9ZcSY-9_Lzt98",
