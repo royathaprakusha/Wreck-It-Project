@@ -3,6 +3,7 @@
 import { Building2, MailIcon, HomeIcon, PhoneCall } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs";
 import { Reveal } from "./Reveal";
+import ContactPhoneDropdown from "./ContactPhoneDropdown";
 import { siteConfig } from "../lib/seo";
 
 const companyInfo = [
@@ -20,9 +21,8 @@ const companyInfo = [
   },
   {
     icon: PhoneCall,
-    label: "Telepon",
-    text: siteConfig.phone,
-    href: `tel:${siteConfig.phoneRaw}`,
+    label: "Telepon / WhatsApp",
+    isPhoneList: true,
   },
 ];
 
@@ -69,18 +69,20 @@ const About = () => {
 
               <TabsContent value="company" className="mt-5">
                 <ul className="divide-y divide-border border-y border-border">
-                  {companyInfo.map(({ icon: Icon, label, text, href }) => (
+                  {companyInfo.map(({ icon: Icon, label, text, href, isPhoneList }) => (
                     <li className="flex items-start gap-4 py-4" key={label}>
                       <Icon
                         size={19}
                         className="mt-1 shrink-0 text-primary"
                         aria-hidden="true"
                       />
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                           {label}
                         </p>
-                        {href ? (
+                        {isPhoneList ? (
+                          <ContactPhoneDropdown variant="light" />
+                        ) : href ? (
                           <a
                             className="break-words font-medium transition-colors hover:text-primary"
                             href={href}

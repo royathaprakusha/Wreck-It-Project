@@ -1,4 +1,5 @@
 import Form from "../../components/Form";
+import ContactPhoneDropdown from "../../components/ContactPhoneDropdown";
 import { MailIcon, HomeIcon, PhoneCall, Clock } from "lucide-react";
 import { siteConfig, getContactPageJsonLd } from "../../lib/seo";
 
@@ -53,8 +54,7 @@ const contactItems = [
   {
     icon: PhoneCall,
     label: "Telepon / WhatsApp",
-    text: siteConfig.phone,
-    href: `tel:${siteConfig.phoneRaw}`,
+    isPhoneList: true,
   },
   {
     icon: Clock,
@@ -82,14 +82,16 @@ const KontakPage = () => {
               Hubungi tim teknisi {siteConfig.name} untuk konsultasi instalasi listrik Semarang, Kendal, tambah daya, perbaikan, atau pengadaan panel industri Anda.
             </p>
             <ul className="divide-y divide-border border-y border-border">
-              {contactItems.map(({ icon: Icon, label, text, href }) => (
+              {contactItems.map(({ icon: Icon, label, text, href, isPhoneList }) => (
                 <li className="flex items-start gap-4 py-4" key={label}>
                   <Icon size={19} className="mt-1 shrink-0 text-primary" aria-hidden="true" />
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                       {label}
                     </p>
-                    {href ? (
+                    {isPhoneList ? (
+                      <ContactPhoneDropdown variant="light" />
+                    ) : href ? (
                       <a
                         href={href}
                         className="break-words font-medium transition-colors hover:text-primary"

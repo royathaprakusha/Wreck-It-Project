@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig, buildWhatsAppUrl } from "../lib/seo";
+import ContactPhoneDropdown from "./ContactPhoneDropdown";
 
 const Footer = () => {
   const waHref = buildWhatsAppUrl(
@@ -35,13 +36,8 @@ const Footer = () => {
             </h2>
             <ul className="space-y-3 text-sm text-secondary-foreground/90 sm:text-base">
               <li>
-                <span className="block text-xs text-secondary-foreground/75">Telepon</span>
-                <a
-                  className="inline-flex min-h-[44px] items-center transition-colors hover:text-white"
-                  href={`tel:${siteConfig.phoneRaw}`}
-                >
-                  {siteConfig.phone}
-                </a>
+                <span className="mb-1.5 block text-xs text-secondary-foreground/75">Telepon / WhatsApp</span>
+                <ContactPhoneDropdown variant="dark" />
               </li>
               <li>
                 <span className="block text-xs text-secondary-foreground/75">Email</span>
