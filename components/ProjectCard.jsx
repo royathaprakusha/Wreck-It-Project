@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { LineDraw } from "./Reveal";
 
-const ProjectCard = ({ project }) => {
+const ProjectCard = ({ project, headingAs: Heading = "h3" }) => {
   return (
     <article className="group">
       <Link
@@ -34,9 +34,9 @@ const ProjectCard = ({ project }) => {
         <div className="mt-4 space-y-2.5">
           <LineDraw />
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <h3 className="text-lg font-semibold leading-snug text-foreground transition-colors duration-300 group-hover:text-primary sm:text-xl">
+            <Heading className="text-lg font-semibold leading-snug text-foreground transition-colors duration-300 group-hover:text-primary sm:text-xl">
               {project.name}
-            </h3>
+            </Heading>
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
               {project.category}
             </span>

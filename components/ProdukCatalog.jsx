@@ -35,7 +35,7 @@ const ProdukCatalog = ({ products }) => {
           className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
         >
           {filteredProducts.map((project) => (
-            <ProjectCard project={project} key={project.id} />
+            <ProjectCard project={project} headingAs="h2" key={project.id} />
           ))}
         </div>
       </TabsContent>
