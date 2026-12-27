@@ -251,6 +251,59 @@ const ArticleDetailPage = ({ params }) => {
                     ))}
                   </ul>
                 )}
+                {section.table && section.table.headers?.length > 0 && (
+                  <div className="mt-5 overflow-x-auto rounded-xl border border-border bg-card">
+                    <table className="w-full border-collapse text-left text-sm sm:text-base">
+                      <thead>
+                        <tr className="border-b border-border bg-tertiary/45">
+                          {section.table.headers.map((header) => (
+                            <th
+                              key={header}
+                              scope="col"
+                              className="px-4 py-3 font-semibold text-foreground"
+                            >
+                              {header}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        {section.table.rows.map((row, rowIdx) => (
+                          <tr key={rowIdx}>
+                            {row.map((cell, cellIdx) => (
+                              <td
+                                key={cellIdx}
+                                className={`px-4 py-3 align-top leading-relaxed ${
+                                  cellIdx === 0
+                                    ? "font-medium text-foreground"
+                                    : "text-muted-foreground"
+                                }`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {section.links && section.links.length > 0 && (
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    Baca juga:{" "}
+                    {section.links.map((item, idx) => (
+                      <span key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="font-medium text-primary underline underline-offset-4 transition-colors hover:text-foreground"
+                        >
+                          {item.label}
+                        </Link>
+                        {idx < section.links.length - 1 ? " · " : ""}
+                      </span>
+                    ))}
+                  </p>
+                )}
               </section>
             ))}
           </div>
