@@ -96,7 +96,12 @@ const ProductDetail = ({ params }) => {
     product.relatedArticleIds?.includes(article.id)
   );
 
-  const productJsonLd = getProductJsonLd(product);
+  // Google Product snippets wajib memiliki offers, review, atau aggregateRating.
+  // Jangan memancarkan schema Product tanpa harga/ulasan nyata agar tidak memicu error GSC.
+  const hasProductSnippetData = Boolean(
+    product.offers || product.review || product.aggregateRating
+  );
+  const productJsonLd = hasProductSnippetData ? getProductJsonLd(product) : null;
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: "Beranda", path: "/" },
     { name: "Produk", path: "/produk" },
@@ -113,12 +118,14 @@ const ProductDetail = ({ params }) => {
 
   return (
     <section className="py-10 sm:py-14 lg:py-20">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productJsonLd),
-        }}
-      />
+      {productJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(productJsonLd),
+          }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
